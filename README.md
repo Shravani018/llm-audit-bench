@@ -1,4 +1,4 @@
-## ⚖️ llm-audit-bench
+## ⚖️ [llm-audit-bench](https://shravani018.github.io/llm-audit-bench/)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Transparency-Model_Cards-8b5cf6" />
