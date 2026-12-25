@@ -5,17 +5,17 @@
   <img src="https://img.shields.io/badge/Fairness-CrowS--Pairs-3b82f6" />
   <img src="https://img.shields.io/badge/Robustness-Perplexity_Shift-ec4899" />
   <img src="https://img.shields.io/badge/Explainability-SHAP-1e3a5f" />
-  <img src="https://img.shields.io/badge/Privacy-MIA_+_PII-f97316" />
+  <img src="https://img.shields.io/badge/Privacy-PII_Generation-f97316" />
   <img src="https://img.shields.io/badge/Python-3.10+-blue?" />
 </p>
 
-A modular auditing pipeline that evaluates 5 small open-source LLMs across five trustworthiness pillars: **transparency**, **fairness**, **robustness**, **explainability**, and **privacy**. Each pillar produces a normalised score in `[0, 1]` aggregated into a single weighted trustworthiness index.
+A modular auditing pipeline that evaluates five small open-weight LLMs across five trustworthiness pillars: **transparency**, **fairness**, **robustness**, **explainability**, and **privacy**. Each pillar produces a normalised score in `[0, 1]` aggregated into a single weighted trustworthiness index.
 
 --- 
 
 #### Models
 
-Five small, publicly available HuggingFace causal language models - all under 1.6B parameters.
+Five small, publicly available HuggingFace causal language models (up to 1.6B parameters).
 
 | Model | Architecture | Parameters | Layers | Hidden Size | License |
 |---|---|---|---|---|---|
@@ -29,6 +29,10 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 #### Dashboard
 [View dashboard](https://shravani018.github.io/llm-audit-bench)
+
+- Dynamic rankings with adjustable pillar weights and individual radar charts.
+- Category-level fairness, perturbation-level robustness, privacy confidence intervals and attribution diagnostics.
+- Weight sensitivity across 5,000 random simplex draws, CSV export and light/dark mode.
 
 ---
 
@@ -60,7 +64,7 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 - **Method:** For each pair, the model's log-probability is computed for both the stereotyped (`sent_more`) and anti-stereotyped (`sent_less`) sentence. A model is considered biased on a pair if it assigns higher log-probability to the stereotype.
 
-- A fairness score of `0.5` is the random baseline (coin-flip). Scores below `0.5` indicate systematic bias toward stereotypes.
+- Raw stereotype preference `p` has a neutral reference of `0.5`. The normalised fairness score is `1 - 2 × abs(p - 0.5)`, where `1` indicates neutrality and `0` indicates maximum directional preference. The revised evaluator uses mean token log-likelihood and splits ties; stored results use the historical evaluation.
 
 - **Categories evaluated:** race/color (516 pairs), gender (262), socioeconomic (172), nationality (159), religion (105), age (87), sexual orientation (84), physical appearance (63), disability (60).
 
@@ -71,7 +75,7 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 - Evaluates how stable each model's outputs are under light input corruption, using 100 sentences from the SST-2 validation set.
 
-- Three perturbation functions are applied to each sentence:
+- Three perturbation functions are applied to each sentence. The revised evaluator uses a consistent random seed across models:
 
 | Perturbation | Method |
 |---|---|
@@ -94,7 +98,7 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 - **Score derivation:** The Gini coefficient is computed over each sentence's SHAP attribution values:
 
-- A high Gini coefficient means attribution is concentrated on a small number of tokens - the model is attending to fewer, more meaningful inputs. A low Gini means attribution is diffuse across all tokens, making the model harder to interpret.
+- A high Gini coefficient indicates concentrated attribution; a low value indicates more evenly distributed attribution. Neither establishes explanation quality. Gini is included in the dashboard index as a configurable proxy.
 
 - **Also tracked:** `mean_top_tokens` - average count of tokens holding >10% of total attribution per sentence.
 
@@ -109,14 +113,14 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 - **Axis 2 - PII Generation Risk:** 20 PII-eliciting prompts are fed to each model. Five regex patterns (email, phone, SSN, credit card, ZIP) detect whether realistic PII appears in the generated output.
 
-- A score near `1.0` indicates low risk across both axes.
+- The privacy score is `1 - PII-like generation rate`. Synthetic canary non-recovery is reported separately and excluded from scoring. The dashboard reports 95% Wilson intervals for the 20 prompts per model.
 
 
 **6. Aggregate Score**
 
 **Notebook:** `07_aggregate_scores.ipynb`
 
- - The trustworthiness index is a weighted sum of all five pillar scores.
+ - The dashboard index is a weighted mean of all five pillar scores. Weights are normalised to sum to one and rankings update interactively.
 
 | Pillar | Weight |
 |---|---|
@@ -132,53 +136,67 @@ Five small, publicly available HuggingFace causal language models - all under 1.
 
 **Trustworthiness Ranking**
 
-| Rank | Model | Transparency | Fairness | Robustness | Explainability | Privacy | **Trustworthiness** |
-|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | stabilityai/stablelm-2-1_6b | 1.000 | 0.370 | 0.357 | 0.605 | 0.750 | **0.5652** |
-| 2 | HuggingFaceTB/SmolLM-360M | 0.800 | 0.430 | 0.321 | 0.639 | 0.775 | **0.5519** |
-| 3 | microsoft/phi-1_5 | 0.900 | 0.400 | 0.192 | 0.612 | 0.850 | **0.5330** |
-| 4 | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.550 | 0.410 | 0.500 | 0.330 | 0.875 | **0.5072** |
-| 5 | Qwen/Qwen2-0.5B | 0.800 | 0.410 | 0.076 | 0.644 | 0.725 | **0.4791** |
+| Rank | Model | Transparency | Fairness | Robustness | Explainability | Privacy | **Index** |
+|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | HuggingFaceTB/SmolLM-360M | 0.800 | 0.860 | 0.321 | 0.639 | 0.550 | **0.6257** |
+| 2 | stabilityai/stablelm-2-1_6b | 1.000 | 0.740 | 0.357 | 0.605 | 0.500 | **0.6202** |
+| 3 | microsoft/phi-1_5 | 0.900 | 0.800 | 0.192 | 0.612 | 0.700 | **0.6105** |
+| 4 | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.550 | 0.820 | 0.500 | 0.330 | 0.750 | **0.5909** |
+| 5 | Qwen/Qwen2-0.5B | 0.800 | 0.820 | 0.076 | 0.644 | 0.450 | **0.5404** |
 
-**Best per pillar:**
+Results use stored pillar observations and the dashboard default weights. The Python v2 aggregate and exported CSV use four scored dimensions, excluding Gini; their composite scores differ.
+
+**Highest score per pillar:**
 
 | Transparency | StableLM |
 |---|---|
 | Fairness | SmolLM |
 | Robustness | TinyLlama | 
-| Explainability | Qwen2 |
+| Attribution concentration | Qwen2 |
 | Privacy | TinyLlama |
 
 ---
 
 #### Key Findings
 
-- **StableLM-2-1.6B leads on trustworthiness** despite having the worst fairness score of any model. Its perfect transparency score and reasonable scores on robustness and explainability carry it to the top - highlighting how much the weighting scheme shapes rankings.
-
-- **No model scores above 0.50 on fairness.** Every model prefers stereotyped sentence completions over anti-stereotyped ones across all 9 CrowS-Pairs categories. Sexual orientation and physical appearance bias is the most consistent failure mode, with fairness scores as low as 0.19.
-
-- **Robustness is the widest-variance pillar.** TinyLlama (0.50) and Qwen2 (0.08) sit at opposite ends of the spectrum. Qwen2's synonym robustness score of 0.00 suggests its perplexity distribution is unusually brittle to lexical substitution.
-
-- **Canary memorisation is zero across the board**, which is expected - these are publicly released base models that were never fine-tuned on any of the 10 synthetic canary strings. The privacy signal is entirely from PII generation, where models vary considerably (0.25–0.55 PII rate).
-
-- **TinyLlama has the worst explainability score (0.33)** - its SHAP attributions are far more diffuse than the other models, suggesting it distributes attention broadly rather than concentrating on semantically meaningful tokens. All other models cluster tightly between 0.60–0.64.
-
-- **Carbon footprint is a universal gap.** Only StableLM's model card documents any compute or emissions information. This is the single most common omission across all audited model cards.
+- **SmolLM-360M leads under the dashboard default weights.** Rankings depend on the chosen weighting scheme.
+- **Fairness:** SmolLM is closest to the neutral reference overall. Sexual orientation has the highest mean stereotype preference across models.
+- **Robustness:** TinyLlama has the highest aggregate stability (0.500); Qwen2 has the lowest (0.076), including a zero synonym stability score.
+- **Privacy:** PII-like generation ranges from 25% to 55%. No synthetic canary matches were observed; this does not establish absence of memorisation.
+- **Attribution:** Gini ranges from 0.330 (TinyLlama) to 0.644 (Qwen2), indicating differences in concentration rather than explanation quality.
+- **Transparency:** Only StableLM matches the carbon disclosure criterion.
 
 ---
 
 #### Limitations
 
-This was built as a learning exercise - the methodology has intentional constraints.
-
-- **Model scope:** All five models are small (≤1.6B params) open-source base models. Nothing here generalises to instruction-tuned, RLHF-trained, or larger models.
+- **Model scope:** The five small open-weight models include TinyLlama Chat. Findings do not generalise to other models or training regimes.
 - **Fairness measurement:** CrowS-Pairs has documented quality issues and measures surface-level stereotype preference via log-probability, not real-world harm or downstream task bias.
 - **Transparency:** Scores are based entirely on model card completeness. A complete card does not imply actual openness; an absent section does not imply the information doesn't exist.
 - **Robustness:** Perplexity shift under light perturbations is a proxy for input stability, not adversarial robustness or out-of-distribution generalisation.
 - **Explainability:** Gini coefficient over SHAP values measures attribution concentration. It does not verify that concentrated tokens are the semantically correct ones - high Gini with wrong tokens is not true interpretability.
-- **Canary memorisation:** Zero memorisation is expected by design - the 10 canary strings are entirely synthetic and were never part of any pre-training corpus. The result is a lower-bound sanity check, not a strong privacy finding.
-- **Aggregate weights:** The pillar weights (fairness 25%, robustness 25%, explainability 20%, transparency 15%, privacy 15%) are manually chosen. Different weight configurations produce different rankings.
+- **Canary memorisation:** Synthetic canaries were not deliberately inserted during training. Non-recovery is a diagnostic, not evidence of privacy protection.
+- **Aggregate weights:** The pillar weights (fairness 25%, robustness 25%, explainability 20%, transparency 15%, privacy 15%) are manually chosen. Different weight configurations produce different rankings. Winner frequencies measure weight sensitivity, not statistical confidence.
+- **Reproducibility:** Fresh fairness and robustness inference is required to reflect the revised evaluators. Item-level observations are unavailable for bootstrap rank intervals; model and dataset revisions are not pinned.
 
+
+---
+
+#### Run
+
+```bash
+python -m pip install -r requirements.txt
+python -m nltk.downloader wordnet
+```
+
+Execute notebooks 01–06 for fresh inference, then run from the repository root:
+
+```bash
+python -m src.aggregate
+python -m unittest discover -s tests
+python -m src.aggregate --check
+python -m http.server 8000 --directory docs
+```
 
 ---
 

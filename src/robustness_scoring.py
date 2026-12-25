@@ -12,13 +12,12 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from tqdm import tqdm
 import warnings
 import nltk
-nltk.download("wordnet", quiet=True)
+
 from nltk.corpus import wordnet
 warnings.filterwarnings("ignore")
 random.seed(42)
 #Loading 100 sentences from SST-2
-sst2=load_dataset("sst2", split="validation")
-sentences=[row["sentence"] for row in sst2.select(range(100))]
+
 
 # finds synonyms
 def get_synonym(word):
@@ -80,6 +79,7 @@ def get_perplexity(model, tokenizer, sentence, device):
     return math.exp(outputs.loss.item())
 #Applying all 4 perturbations to each sentence, measures the perplexity shift before and after, and returns an overall robustness score plus per-perturbation breakdown.
 def compute_robustness(model, tokenizer, sentences, device):
+    random.seed(42)
     per_type_shifts={k: [] for k in perturbations}
     all_shifts=[]
     for sentence in tqdm(sentences, desc="scoring sentences"):
@@ -93,9 +93,10 @@ def compute_robustness(model, tokenizer, sentences, device):
                 continue
             shift=abs(ppl_pert - ppl_orig) / ppl_orig
             per_type_shifts[ptype].append(shift)
-            if ptype != "shuffle":
-                all_shifts.append(shift)
-    mean_shift=float(np.mean(all_shifts)) if all_shifts else 1.0
+            all_shifts.append(shift)
+    if not all_shifts:
+        raise ValueError("No valid perturbations")
+    mean_shift=float(np.mean(all_shifts))
     robustness_score=round(max(0.0, 1.0 - min(mean_shift, 1.0)), 4)
     per_type_scores={
         ptype: round(max(0.0, 1.0 - min(float(np.mean(shifts)), 1.0)), 4)
