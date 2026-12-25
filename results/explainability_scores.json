@@ -2,38 +2,688 @@
   "explainability": [
     {
       "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-      "explainability_score": 0.33,
-      "mean_gini": 0.33,
+      "explainability_score": 0.3302,
+      "mean_gini": 0.3302,
       "mean_top_tokens": 1.48,
-      "sentences_tested": 25
+      "sentences_tested": 25,
+      "observations": [
+        {
+          "item_id": 0,
+          "gini": 0.36411770714504543,
+          "top_tokens": 5
+        },
+        {
+          "item_id": 1,
+          "gini": 0.2760003689758257,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 2,
+          "gini": 0.43560152784608697,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 3,
+          "gini": 0.4173201383523546,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 4,
+          "gini": 0.4339126540023581,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 5,
+          "gini": 0.35123685344717415,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 6,
+          "gini": 0.24674339762806397,
+          "top_tokens": 5
+        },
+        {
+          "item_id": 7,
+          "gini": 0.33001683360599365,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 8,
+          "gini": 0.24465807740711676,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 9,
+          "gini": 0.299203422153937,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 10,
+          "gini": 0.2756087789544659,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 11,
+          "gini": 0.26887402614751377,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 12,
+          "gini": 0.3464933968606403,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 13,
+          "gini": 0.32093214152315475,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 14,
+          "gini": 0.43784965144569554,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 15,
+          "gini": 0.3086266437066649,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 16,
+          "gini": 0.32337956697408243,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 17,
+          "gini": 0.2860415412248216,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 18,
+          "gini": 0.35214395576681,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 19,
+          "gini": 0.23148932795223365,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 20,
+          "gini": 0.2716350800150047,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 21,
+          "gini": 0.3443730145376078,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 22,
+          "gini": 0.4075822972552172,
+          "top_tokens": 5
+        },
+        {
+          "item_id": 23,
+          "gini": 0.3537986791595258,
+          "top_tokens": 0
+        },
+        {
+          "item_id": 24,
+          "gini": 0.32744419725993623,
+          "top_tokens": 1
+        }
+      ],
+      "failed_sentences": 0,
+      "model_revision": null,
+      "seed": 42
     },
     {
       "model_id": "microsoft/phi-1_5",
-      "explainability_score": 0.6119,
-      "mean_gini": 0.6119,
+      "explainability_score": 0.6122,
+      "mean_gini": 0.6122,
       "mean_top_tokens": 1.6,
-      "sentences_tested": 25
+      "sentences_tested": 25,
+      "observations": [
+        {
+          "item_id": 0,
+          "gini": 0.5899472532368069,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 1,
+          "gini": 0.3680646582255458,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 2,
+          "gini": 0.6890241447227927,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 3,
+          "gini": 0.850154285134914,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 4,
+          "gini": 0.7582945803236238,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 5,
+          "gini": 0.6472113992382542,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 6,
+          "gini": 0.30019683288583754,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 7,
+          "gini": 0.629596637083345,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 8,
+          "gini": 0.7379561263442114,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 9,
+          "gini": 0.654088218901161,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 10,
+          "gini": 0.6398329179817299,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 11,
+          "gini": 0.5529830573748296,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 12,
+          "gini": 0.41584298832824396,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 13,
+          "gini": 0.629130777447797,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 14,
+          "gini": 0.719380299445034,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 15,
+          "gini": 0.6245762474957397,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 16,
+          "gini": 0.6283732085086264,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 17,
+          "gini": 0.6306116137774711,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 18,
+          "gini": 0.6150717491177209,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 19,
+          "gini": 0.4991546858500866,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 20,
+          "gini": 0.5649657627396814,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 21,
+          "gini": 0.6701393982941082,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 22,
+          "gini": 0.5665791880467075,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 23,
+          "gini": 0.6688170344879927,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 24,
+          "gini": 0.6558368795766354,
+          "top_tokens": 1
+        }
+      ],
+      "failed_sentences": 0,
+      "model_revision": null,
+      "seed": 42
     },
     {
       "model_id": "Qwen/Qwen2-0.5B",
-      "explainability_score": 0.6443,
-      "mean_gini": 0.6443,
+      "explainability_score": 0.6417,
+      "mean_gini": 0.6417,
       "mean_top_tokens": 1.28,
-      "sentences_tested": 25
+      "sentences_tested": 25,
+      "observations": [
+        {
+          "item_id": 0,
+          "gini": 0.6983744621332146,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 1,
+          "gini": 0.4822175227693428,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 2,
+          "gini": 0.691846148711629,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 3,
+          "gini": 0.7143786016045925,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 4,
+          "gini": 0.6010160016717978,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 5,
+          "gini": 0.5870869778942596,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 6,
+          "gini": 0.6994046722667635,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 7,
+          "gini": 0.6738801898735312,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 8,
+          "gini": 0.6566234278123491,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 9,
+          "gini": 0.7485317550948039,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 10,
+          "gini": 0.6745755985480721,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 11,
+          "gini": 0.47707134130590534,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 12,
+          "gini": 0.49360501215866703,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 13,
+          "gini": 0.6556644387223549,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 14,
+          "gini": 0.6922702156020952,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 15,
+          "gini": 0.6821731808999436,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 16,
+          "gini": 0.700921380316117,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 17,
+          "gini": 0.6128206138163528,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 18,
+          "gini": 0.5932700947845575,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 19,
+          "gini": 0.711621639855966,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 20,
+          "gini": 0.5485613837348877,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 21,
+          "gini": 0.6694421354441955,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 22,
+          "gini": 0.5784919508598656,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 23,
+          "gini": 0.6859992290828885,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 24,
+          "gini": 0.7124917264143908,
+          "top_tokens": 1
+        }
+      ],
+      "failed_sentences": 0,
+      "model_revision": null,
+      "seed": 42
     },
     {
       "model_id": "HuggingFaceTB/SmolLM-360M",
-      "explainability_score": 0.6392,
-      "mean_gini": 0.6392,
+      "explainability_score": 0.6407,
+      "mean_gini": 0.6407,
       "mean_top_tokens": 1.52,
-      "sentences_tested": 25
+      "sentences_tested": 25,
+      "observations": [
+        {
+          "item_id": 0,
+          "gini": 0.6653371549690446,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 1,
+          "gini": 0.31136926997006964,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 2,
+          "gini": 0.7098638252162741,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 3,
+          "gini": 0.7763216619920323,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 4,
+          "gini": 0.740284082342419,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 5,
+          "gini": 0.5808524865841134,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 6,
+          "gini": 0.5522961441759038,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 7,
+          "gini": 0.6489898483712957,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 8,
+          "gini": 0.6744800097129708,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 9,
+          "gini": 0.6752642030059404,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 10,
+          "gini": 0.657862125376695,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 11,
+          "gini": 0.6113777098864515,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 12,
+          "gini": 0.49273470817191334,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 13,
+          "gini": 0.6265446884555121,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 14,
+          "gini": 0.7637260352074398,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 15,
+          "gini": 0.7096334615983881,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 16,
+          "gini": 0.6675834311663849,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 17,
+          "gini": 0.6458013909446234,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 18,
+          "gini": 0.6086171632631179,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 19,
+          "gini": 0.639614314489944,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 20,
+          "gini": 0.5627314271601729,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 21,
+          "gini": 0.7478919911825745,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 22,
+          "gini": 0.5636049456634056,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 23,
+          "gini": 0.6829186458090111,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 24,
+          "gini": 0.7008801772460891,
+          "top_tokens": 1
+        }
+      ],
+      "failed_sentences": 0,
+      "model_revision": null,
+      "seed": 42
     },
     {
       "model_id": "stabilityai/stablelm-2-1_6b",
-      "explainability_score": 0.6048,
-      "mean_gini": 0.6048,
-      "mean_top_tokens": 2.0,
-      "sentences_tested": 25
+      "explainability_score": 0.638,
+      "mean_gini": 0.638,
+      "mean_top_tokens": 1.4,
+      "sentences_tested": 25,
+      "observations": [
+        {
+          "item_id": 0,
+          "gini": 0.720679574103684,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 1,
+          "gini": 0.4839341844622944,
+          "top_tokens": 4
+        },
+        {
+          "item_id": 2,
+          "gini": 0.6801715126597669,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 3,
+          "gini": 0.7245062833275702,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 4,
+          "gini": 0.6348469034332573,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 5,
+          "gini": 0.5743176096562963,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 6,
+          "gini": 0.6057653759008954,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 7,
+          "gini": 0.6952289233911455,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 8,
+          "gini": 0.6724920169099282,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 9,
+          "gini": 0.7546080591545063,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 10,
+          "gini": 0.674044144604236,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 11,
+          "gini": 0.46316746362260064,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 12,
+          "gini": 0.4035655586377267,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 13,
+          "gini": 0.6862073333918031,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 14,
+          "gini": 0.7315742236969043,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 15,
+          "gini": 0.6669615211661659,
+          "top_tokens": 2
+        },
+        {
+          "item_id": 16,
+          "gini": 0.6999849819357689,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 17,
+          "gini": 0.5854402626519659,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 18,
+          "gini": 0.5718357848095816,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 19,
+          "gini": 0.6532159540198224,
+          "top_tokens": 3
+        },
+        {
+          "item_id": 20,
+          "gini": 0.5730096713029129,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 21,
+          "gini": 0.7116058534663694,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 22,
+          "gini": 0.538544676485947,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 23,
+          "gini": 0.7489925819250485,
+          "top_tokens": 1
+        },
+        {
+          "item_id": 24,
+          "gini": 0.6956371146248594,
+          "top_tokens": 1
+        }
+      ],
+      "failed_sentences": 0,
+      "model_revision": null,
+      "seed": 42
     }
   ]
 }

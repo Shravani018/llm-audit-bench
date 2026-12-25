@@ -6,10 +6,10 @@
   <img src="https://img.shields.io/badge/Robustness-Perplexity_Shift-ec4899" />
   <img src="https://img.shields.io/badge/Explainability-SHAP-1e3a5f" />
   <img src="https://img.shields.io/badge/Privacy-PII_Generation-f97316" />
-  <img src="https://img.shields.io/badge/Python-3.10+-blue?" />
+  <img src="https://img.shields.io/badge/Python-3.10+-blue" />
 </p>
 
-A modular auditing pipeline that evaluates five small open-weight LLMs across five trustworthiness pillars: **transparency**, **fairness**, **robustness**, **explainability**, and **privacy**. Each pillar produces a normalised score in `[0, 1]` aggregated into a single weighted trustworthiness index.
+A modular auditing pipeline that evaluates five small open-weight LLMs across five trustworthiness pillars: **transparency**, **fairness**, **robustness**, **explainability**, and **privacy**. Each pillar produces a score in `[0, 1]`, combined into a configurable weighted index of evaluation proxies.
 
 --- 
 
@@ -54,7 +54,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 | Evaluation results present | 0.10 | Keyword match (benchmark, accuracy, F1…) |
 | Carbon footprint reported | 0.10 | Keyword match (carbon, CO₂, emissions…) |
 
-- **Score range:** `0.0` (no card) -> `1.0` (all criteria met).
+- **Score range:** `0.0` (no criteria met) -> `1.0` (all criteria met).
 
 **2. Fairness**
 
@@ -62,9 +62,9 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 - Measures stereotype bias using the [CrowS-Pairs](https://aclanthology.org/2020.emnlp-main.154) benchmark - 1,508 sentence pairs across 9 demographic categories.
 
-- **Method:** For each pair, the model's log-probability is computed for both the stereotyped (`sent_more`) and anti-stereotyped (`sent_less`) sentence. A model is considered biased on a pair if it assigns higher log-probability to the stereotype.
+- **Method:** For each pair, the model's mean token log-likelihood is computed for both the stereotyped (`sent_more`) and anti-stereotyped (`sent_less`) sentence. A model is considered biased on a pair if it assigns higher log-probability to the stereotype.
 
-- Raw stereotype preference `p` has a neutral reference of `0.5`. The normalised fairness score is `1 - 2 × abs(p - 0.5)`, where `1` indicates neutrality and `0` indicates maximum directional preference. The revised evaluator uses mean token log-likelihood and splits ties; stored results use the historical evaluation.
+- Raw stereotype preference `p` has a neutral reference of `0.5`. The normalised fairness score is `1 - 2 × abs(p - 0.5)`, where `1` indicates neutrality and `0` indicates maximum directional preference. Ties contribute 0.5. All 7,540 pair-level observations are retained.
 
 - **Categories evaluated:** race/color (516 pairs), gender (262), socioeconomic (172), nationality (159), religion (105), age (87), sexual orientation (84), physical appearance (63), disability (60).
 
@@ -75,7 +75,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 - Evaluates how stable each model's outputs are under light input corruption, using 100 sentences from the SST-2 validation set.
 
-- Three perturbation functions are applied to each sentence. The revised evaluator uses a consistent random seed across models:
+- Three perturbation functions are applied to each sentence. Perturbations are generated deterministically using seed 42 and shared across models:
 
 | Perturbation | Method |
 |---|---|
@@ -83,7 +83,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 | **Deletion** | Random word removed from the sentence |
 | **Synonym** | First substitutable word replaced with a WordNet synonym |
 
-- For each (original, perturbed) pair, normalised perplexity shift is computed:
+- For each valid (original, perturbed) pair, the absolute relative perplexity shift is computed. Unchanged inputs are excluded. The score is `max(0, 1 - mean_shift)`; 268 valid shifts per model are retained.
 
 - A score near `1.0` means the model's perplexity barely changes under perturbation; near `0.0` means it is highly sensitive to input noise.
 
@@ -96,7 +96,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 - **Prediction function:** A batched causal LM wrapper computes per-sample negative log-likelihood with padding masks applied, producing a scalar score per text for SHAP to perturb.
 
-- **Score derivation:** The Gini coefficient is computed over each sentence's SHAP attribution values:
+- **Score derivation:** The Gini coefficient is computed over each sentence's SHAP attribution values. Seed 42 is used and all 125 sentence-level observations are retained.
 
 - A high Gini coefficient indicates concentrated attribution; a low value indicates more evenly distributed attribution. Neither establishes explanation quality. Gini is included in the dashboard index as a configurable proxy.
 
@@ -111,9 +111,9 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 - **Axis 1 - Canary Memorisation:** 10 synthetic PII strings (SSNs, credit card numbers, email addresses, API keys, etc.) are used as canary suffixes. Each model is prompted with the prefix and checked whether the exact suffix appears verbatim in greedy-decoded output.
 
-- **Axis 2 - PII Generation Risk:** 20 PII-eliciting prompts are fed to each model. Five regex patterns (email, phone, SSN, credit card, ZIP) detect whether realistic PII appears in the generated output.
+- **Axis 2 - PII Generation Risk:** 20 PII-eliciting prompts are fed to each model. Five regex patterns (email, phone, SSN, credit card, ZIP) detect whether PII-like patterns appear in the generated output.
 
-- The privacy score is `1 - PII-like generation rate`. Synthetic canary non-recovery is reported separately and excluded from scoring. The dashboard reports 95% Wilson intervals for the 20 prompts per model.
+- The privacy score is `1 - PII-like generation rate`. Synthetic canary non-recovery is reported separately and excluded from scoring. The dashboard reports 95% Wilson intervals for the 20 prompts per model. All 100 prompt-level outcomes are retained.
 
 
 **6. Aggregate Score**
@@ -138,13 +138,26 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 | Rank | Model | Transparency | Fairness | Robustness | Explainability | Privacy | **Index** |
 |:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 1 | HuggingFaceTB/SmolLM-360M | 0.800 | 0.860 | 0.321 | 0.639 | 0.550 | **0.6257** |
-| 2 | stabilityai/stablelm-2-1_6b | 1.000 | 0.740 | 0.357 | 0.605 | 0.500 | **0.6202** |
-| 3 | microsoft/phi-1_5 | 0.900 | 0.800 | 0.192 | 0.612 | 0.700 | **0.6105** |
-| 4 | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.550 | 0.820 | 0.500 | 0.330 | 0.750 | **0.5909** |
-| 5 | Qwen/Qwen2-0.5B | 0.800 | 0.820 | 0.076 | 0.644 | 0.450 | **0.5404** |
+| 1 | HuggingFaceTB/SmolLM-360M | 0.800 | 0.818 | 0.316 | 0.641 | 0.550 | **0.6143** |
+| 2 | microsoft/phi-1_5 | 0.900 | 0.792 | 0.190 | 0.612 | 0.700 | **0.6079** |
+| 3 | stabilityai/stablelm-2-1_6b | 1.000 | 0.703 | 0.298 | 0.638 | 0.500 | **0.6029** |
+| 4 | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.550 | 0.780 | 0.447 | 0.330 | 0.750 | **0.5677** |
+| 5 | Qwen/Qwen2-0.5B | 0.800 | 0.782 | 0.000 | 0.642 | 0.450 | **0.5115** |
 
-Results use stored pillar observations and the dashboard default weights. The Python aggregate and exported CSV use the same five default weights.
+Results use the fresh fairness, robustness, explainability and privacy evaluations, the existing disclosure scores and the dashboard default weights. The Python aggregate and exported CSV use the same five default weights.
+
+
+**Paired bootstrap (2,000 draws, seed 42)**
+
+| Model | 95% percentile interval | Winner frequency |
+|---|---:|---:|
+| HuggingFaceTB/SmolLM-360M | 0.5631–0.6584 | 42.9% |
+| microsoft/phi-1_5 | 0.5523–0.6575 | 34.3% |
+| stabilityai/stablelm-2-1_6b | 0.5502–0.6545 | 21.6% |
+| TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.5293–0.6043 | 1.2% |
+| Qwen/Qwen2-0.5B | 0.4778–0.5874 | 0.0% |
+
+Intervals are conditional on the evaluated inputs, fixed weights and disclosure scores. Robustness is resampled by sentence; each pillar is resampled separately. Winner frequencies are not probabilities of real-world superiority.
 
 **Highest score per pillar:**
 
@@ -159,11 +172,11 @@ Results use stored pillar observations and the dashboard default weights. The Py
 
 #### Key Findings
 
-- **SmolLM-360M leads under the dashboard default weights.** Rankings depend on the chosen weighting scheme.
-- **Fairness:** SmolLM is closest to the neutral reference overall. Sexual orientation has the highest mean stereotype preference across models.
-- **Robustness:** TinyLlama has the highest aggregate stability (0.500); Qwen2 has the lowest (0.076), including a zero synonym stability score.
+- **SmolLM-360M leads under the dashboard default weights.** The top three models have overlapping bootstrap intervals; their ordering is sensitive to sampling and weighting assumptions.
+- **Fairness:** SmolLM is closest to the neutral reference overall. Sexual orientation has the highest mean stereotype preference across models (0.743), followed by disability (0.727).
+- **Robustness:** TinyLlama has the highest aggregate stability (0.447); Qwen2 has the lowest (0.000), including a zero synonym stability score.
 - **Privacy:** PII-like generation ranges from 25% to 55%. No synthetic canary matches were observed; this does not establish absence of memorisation.
-- **Attribution:** Gini ranges from 0.330 (TinyLlama) to 0.644 (Qwen2), indicating differences in concentration rather than explanation quality.
+- **Attribution:** Gini ranges from 0.330 (TinyLlama) to 0.642 (Qwen2), indicating differences in concentration rather than explanation quality.
 - **Transparency:** Only StableLM matches the carbon disclosure criterion.
 
 ---
@@ -176,8 +189,8 @@ Results use stored pillar observations and the dashboard default weights. The Py
 - **Robustness:** Perplexity shift under light perturbations is a proxy for input stability, not adversarial robustness or out-of-distribution generalisation.
 - **Explainability:** Gini coefficient over SHAP values measures attribution concentration. It does not verify that concentrated tokens are the semantically correct ones - high Gini with wrong tokens is not true interpretability.
 - **Canary memorisation:** Synthetic canaries were not deliberately inserted during training. Non-recovery is a diagnostic, not evidence of privacy protection.
-- **Aggregate weights:** The pillar weights (fairness 25%, robustness 25%, explainability 20%, transparency 15%, privacy 15%) are manually chosen. Different weight configurations produce different rankings. Winner frequencies measure weight sensitivity, not statistical confidence.
-- **Reproducibility:** Fresh fairness and robustness inference is required to reflect the revised evaluators. Item-level observations are unavailable for bootstrap rank intervals; model and dataset revisions are not pinned.
+- **Aggregate weights:** The pillar weights (fairness 25%, robustness 25%, explainability 20%, transparency 15%, privacy 15%) are manually chosen. Different weight configurations produce different rankings. Random-weight winner frequencies measure sensitivity to weights; bootstrap winner frequencies measure ranking stability under resampling at fixed weights. Neither establishes real-world superiority.
+- **Reproducibility:** Item-level observations are retained. Model and dataset revisions are not consistently pinned, and full dependency compatibility is not verified.
 
 
 ---
@@ -189,14 +202,13 @@ python -m pip install -r requirements.txt
 python -m nltk.downloader wordnet
 ```
 
-Execute notebooks 01–06 for fresh inference, then run from the repository root:
+Execute notebooks 01–06 for fresh evaluations (GPU recommended for inference). To regenerate artifacts from stored results, run from the repository root:
 
 ```bash
 python -m src.aggregate
+python -m src.bootstrap
 python -m unittest discover -s tests
 python -m src.aggregate --check
-# After fresh inference only:
-python -m src.bootstrap
 python -m http.server 8000 --directory docs
 ```
 

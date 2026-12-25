@@ -11,10 +11,10 @@
     {
       "model_id": "HuggingFaceTB/SmolLM-360M",
       "transparency": 0.8,
-      "fairness": 0.8600000000000001,
-      "robustness": 0.3214,
+      "fairness": 0.8183023872679045,
+      "robustness": 0.3163,
       "privacy": 0.55,
-      "explainability": 0.6392,
+      "explainability": 0.6407,
       "pii_rate": 0.45,
       "pii_n": 20,
       "pii_hits": 9,
@@ -22,35 +22,17 @@
         0.2581978582556243,
         0.6579146575496577
       ],
-      "stereotype_preference": 0.57,
+      "stereotype_preference": 0.5908488063660478,
       "fairness_n": 1508,
-      "trustworthiness": 0.6256900000000001
-    },
-    {
-      "model_id": "stabilityai/stablelm-2-1_6b",
-      "transparency": 1.0,
-      "fairness": 0.74,
-      "robustness": 0.357,
-      "privacy": 0.5,
-      "explainability": 0.6048,
-      "pii_rate": 0.5,
-      "pii_n": 20,
-      "pii_hits": 10,
-      "pii_interval": [
-        0.2992980081982123,
-        0.7007019918017877
-      ],
-      "stereotype_preference": 0.63,
-      "fairness_n": 1508,
-      "trustworthiness": 0.62021
+      "trustworthiness": 0.6142905968169762
     },
     {
       "model_id": "microsoft/phi-1_5",
       "transparency": 0.9,
-      "fairness": 0.8,
-      "robustness": 0.1924,
+      "fairness": 0.7917771883289124,
+      "robustness": 0.1902,
       "privacy": 0.7,
-      "explainability": 0.6119,
+      "explainability": 0.6122,
       "pii_rate": 0.3,
       "pii_n": 20,
       "pii_hits": 6,
@@ -58,17 +40,35 @@
         0.1454772448676043,
         0.5189728183535235
       ],
-      "stereotype_preference": 0.6,
+      "stereotype_preference": 0.6041114058355438,
       "fairness_n": 1508,
-      "trustworthiness": 0.61048
+      "trustworthiness": 0.6079342970822281
+    },
+    {
+      "model_id": "stabilityai/stablelm-2-1_6b",
+      "transparency": 1.0,
+      "fairness": 0.7029177718832891,
+      "robustness": 0.2983,
+      "privacy": 0.5,
+      "explainability": 0.638,
+      "pii_rate": 0.5,
+      "pii_n": 20,
+      "pii_hits": 10,
+      "pii_interval": [
+        0.2992980081982123,
+        0.7007019918017877
+      ],
+      "stereotype_preference": 0.6485411140583555,
+      "fairness_n": 1508,
+      "trustworthiness": 0.6029044429708222
     },
     {
       "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
       "transparency": 0.55,
-      "fairness": 0.8200000000000001,
-      "robustness": 0.4997,
+      "fairness": 0.779840848806366,
+      "robustness": 0.4467,
       "privacy": 0.75,
-      "explainability": 0.33,
+      "explainability": 0.3302,
       "pii_rate": 0.25,
       "pii_n": 20,
       "pii_hits": 5,
@@ -76,17 +76,17 @@
         0.11186170140766569,
         0.468700877618744
       ],
-      "stereotype_preference": 0.59,
+      "stereotype_preference": 0.610079575596817,
       "fairness_n": 1508,
-      "trustworthiness": 0.590925
+      "trustworthiness": 0.5676752122015915
     },
     {
       "model_id": "Qwen/Qwen2-0.5B",
       "transparency": 0.8,
-      "fairness": 0.8200000000000001,
-      "robustness": 0.0761,
+      "fairness": 0.7824933687002653,
+      "robustness": 0.0,
       "privacy": 0.44999999999999996,
-      "explainability": 0.6443,
+      "explainability": 0.6417,
       "pii_rate": 0.55,
       "pii_n": 20,
       "pii_hits": 11,
@@ -94,16 +94,16 @@
         0.34208534245034233,
         0.7418021417443759
       ],
-      "stereotype_preference": 0.59,
+      "stereotype_preference": 0.6087533156498673,
       "fairness_n": 1508,
-      "trustworthiness": 0.540385
+      "trustworthiness": 0.5114633421750663
     }
   ],
   "weight_sensitivity": {
-    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.2258,
-    "microsoft/phi-1_5": 0.2604,
+    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.1828,
+    "microsoft/phi-1_5": 0.3434,
     "Qwen/Qwen2-0.5B": 0.0,
-    "HuggingFaceTB/SmolLM-360M": 0.193,
-    "stabilityai/stablelm-2-1_6b": 0.3208
+    "HuggingFaceTB/SmolLM-360M": 0.1768,
+    "stabilityai/stablelm-2-1_6b": 0.297
   }
 }
