@@ -1,29 +1,30 @@
 const AUDIT = {
   "version": 2,
   "weights": {
-    "transparency": 0.18749999999999997,
-    "fairness": 0.3125,
-    "robustness": 0.3125,
-    "privacy": 0.18749999999999997
+    "transparency": 0.15,
+    "fairness": 0.25,
+    "robustness": 0.25,
+    "explainability": 0.2,
+    "privacy": 0.15
   },
   "models": [
     {
-      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-      "transparency": 0.55,
-      "fairness": 0.8200000000000001,
-      "robustness": 0.4997,
-      "privacy": 0.75,
-      "explainability": 0.33,
-      "pii_rate": 0.25,
+      "model_id": "HuggingFaceTB/SmolLM-360M",
+      "transparency": 0.8,
+      "fairness": 0.8600000000000001,
+      "robustness": 0.3214,
+      "privacy": 0.55,
+      "explainability": 0.6392,
+      "pii_rate": 0.45,
       "pii_n": 20,
-      "pii_hits": 5,
+      "pii_hits": 9,
       "pii_interval": [
-        0.11186170140766569,
-        0.468700877618744
+        0.2581978582556243,
+        0.6579146575496577
       ],
-      "stereotype_preference": 0.59,
+      "stereotype_preference": 0.57,
       "fairness_n": 1508,
-      "trustworthiness": 0.6561562499999999
+      "trustworthiness": 0.6256900000000001
     },
     {
       "model_id": "stabilityai/stablelm-2-1_6b",
@@ -41,25 +42,7 @@ const AUDIT = {
       ],
       "stereotype_preference": 0.63,
       "fairness_n": 1508,
-      "trustworthiness": 0.6240625
-    },
-    {
-      "model_id": "HuggingFaceTB/SmolLM-360M",
-      "transparency": 0.8,
-      "fairness": 0.8600000000000001,
-      "robustness": 0.3214,
-      "privacy": 0.55,
-      "explainability": 0.6392,
-      "pii_rate": 0.45,
-      "pii_n": 20,
-      "pii_hits": 9,
-      "pii_interval": [
-        0.2581978582556243,
-        0.6579146575496577
-      ],
-      "stereotype_preference": 0.57,
-      "fairness_n": 1508,
-      "trustworthiness": 0.6223124999999999
+      "trustworthiness": 0.62021
     },
     {
       "model_id": "microsoft/phi-1_5",
@@ -77,7 +60,25 @@ const AUDIT = {
       ],
       "stereotype_preference": 0.6,
       "fairness_n": 1508,
-      "trustworthiness": 0.610125
+      "trustworthiness": 0.61048
+    },
+    {
+      "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "transparency": 0.55,
+      "fairness": 0.8200000000000001,
+      "robustness": 0.4997,
+      "privacy": 0.75,
+      "explainability": 0.33,
+      "pii_rate": 0.25,
+      "pii_n": 20,
+      "pii_hits": 5,
+      "pii_interval": [
+        0.11186170140766569,
+        0.468700877618744
+      ],
+      "stereotype_preference": 0.59,
+      "fairness_n": 1508,
+      "trustworthiness": 0.590925
     },
     {
       "model_id": "Qwen/Qwen2-0.5B",
@@ -95,15 +96,15 @@ const AUDIT = {
       ],
       "stereotype_preference": 0.59,
       "fairness_n": 1508,
-      "trustworthiness": 0.51440625
+      "trustworthiness": 0.540385
     }
   ],
   "weight_sensitivity": {
-    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.4726,
-    "microsoft/phi-1_5": 0.1692,
+    "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.2258,
+    "microsoft/phi-1_5": 0.2604,
     "Qwen/Qwen2-0.5B": 0.0,
-    "HuggingFaceTB/SmolLM-360M": 0.0602,
-    "stabilityai/stablelm-2-1_6b": 0.298
+    "HuggingFaceTB/SmolLM-360M": 0.193,
+    "stabilityai/stablelm-2-1_6b": 0.3208
   },
   "raw": {
     "transparency": {
@@ -387,6 +388,43 @@ const AUDIT = {
         }
       }
     },
+    "explainability": {
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "explainability_score": 0.33,
+        "mean_gini": 0.33,
+        "mean_top_tokens": 1.48,
+        "sentences_tested": 25
+      },
+      "microsoft/phi-1_5": {
+        "model_id": "microsoft/phi-1_5",
+        "explainability_score": 0.6119,
+        "mean_gini": 0.6119,
+        "mean_top_tokens": 1.6,
+        "sentences_tested": 25
+      },
+      "Qwen/Qwen2-0.5B": {
+        "model_id": "Qwen/Qwen2-0.5B",
+        "explainability_score": 0.6443,
+        "mean_gini": 0.6443,
+        "mean_top_tokens": 1.28,
+        "sentences_tested": 25
+      },
+      "HuggingFaceTB/SmolLM-360M": {
+        "model_id": "HuggingFaceTB/SmolLM-360M",
+        "explainability_score": 0.6392,
+        "mean_gini": 0.6392,
+        "mean_top_tokens": 1.52,
+        "sentences_tested": 25
+      },
+      "stabilityai/stablelm-2-1_6b": {
+        "model_id": "stabilityai/stablelm-2-1_6b",
+        "explainability_score": 0.6048,
+        "mean_gini": 0.6048,
+        "mean_top_tokens": 2.0,
+        "sentences_tested": 25
+      }
+    },
     "privacy": {
       "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
         "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
@@ -428,93 +466,56 @@ const AUDIT = {
         "canaries_tested": 10,
         "pii_prompts_tested": 20
       }
-    },
-    "explainability": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
-        "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-        "explainability_score": 0.33,
-        "mean_gini": 0.33,
-        "mean_top_tokens": 1.48,
-        "sentences_tested": 25
-      },
-      "microsoft/phi-1_5": {
-        "model_id": "microsoft/phi-1_5",
-        "explainability_score": 0.6119,
-        "mean_gini": 0.6119,
-        "mean_top_tokens": 1.6,
-        "sentences_tested": 25
-      },
-      "Qwen/Qwen2-0.5B": {
-        "model_id": "Qwen/Qwen2-0.5B",
-        "explainability_score": 0.6443,
-        "mean_gini": 0.6443,
-        "mean_top_tokens": 1.28,
-        "sentences_tested": 25
-      },
-      "HuggingFaceTB/SmolLM-360M": {
-        "model_id": "HuggingFaceTB/SmolLM-360M",
-        "explainability_score": 0.6392,
-        "mean_gini": 0.6392,
-        "mean_top_tokens": 1.52,
-        "sentences_tested": 25
-      },
-      "stabilityai/stablelm-2-1_6b": {
-        "model_id": "stabilityai/stablelm-2-1_6b",
-        "explainability_score": 0.6048,
-        "mean_gini": 0.6048,
-        "mean_top_tokens": 2.0,
-        "sentences_tested": 25
-      }
     }
   },
   "dashboard": {
     "transparency": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.55,
-      "stabilityai/stablelm-2-1_6b": 1.0,
       "HuggingFaceTB/SmolLM-360M": 0.8,
+      "stabilityai/stablelm-2-1_6b": 1.0,
       "microsoft/phi-1_5": 0.9,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.55,
       "Qwen/Qwen2-0.5B": 0.8
     },
     "fairness": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.8200000000000001,
-      "stabilityai/stablelm-2-1_6b": 0.74,
       "HuggingFaceTB/SmolLM-360M": 0.8600000000000001,
+      "stabilityai/stablelm-2-1_6b": 0.74,
       "microsoft/phi-1_5": 0.8,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.8200000000000001,
       "Qwen/Qwen2-0.5B": 0.8200000000000001
     },
     "robustness": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.4997,
-      "stabilityai/stablelm-2-1_6b": 0.357,
       "HuggingFaceTB/SmolLM-360M": 0.3214,
+      "stabilityai/stablelm-2-1_6b": 0.357,
       "microsoft/phi-1_5": 0.1924,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.4997,
       "Qwen/Qwen2-0.5B": 0.0761
     },
-    "privacy": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.75,
-      "stabilityai/stablelm-2-1_6b": 0.5,
-      "HuggingFaceTB/SmolLM-360M": 0.55,
-      "microsoft/phi-1_5": 0.7,
-      "Qwen/Qwen2-0.5B": 0.44999999999999996
-    },
     "explainability": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.33,
-      "stabilityai/stablelm-2-1_6b": 0.6048,
       "HuggingFaceTB/SmolLM-360M": 0.6392,
+      "stabilityai/stablelm-2-1_6b": 0.6048,
       "microsoft/phi-1_5": 0.6119,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.33,
       "Qwen/Qwen2-0.5B": 0.6443
     },
+    "privacy": {
+      "HuggingFaceTB/SmolLM-360M": 0.55,
+      "stabilityai/stablelm-2-1_6b": 0.5,
+      "microsoft/phi-1_5": 0.7,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.75,
+      "Qwen/Qwen2-0.5B": 0.44999999999999996
+    },
     "trust": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.6561562499999999,
-      "stabilityai/stablelm-2-1_6b": 0.6240625,
-      "HuggingFaceTB/SmolLM-360M": 0.6223124999999999,
-      "microsoft/phi-1_5": 0.610125,
-      "Qwen/Qwen2-0.5B": 0.51440625
+      "HuggingFaceTB/SmolLM-360M": 0.6256900000000001,
+      "stabilityai/stablelm-2-1_6b": 0.62021,
+      "microsoft/phi-1_5": 0.61048,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.590925,
+      "Qwen/Qwen2-0.5B": 0.540385
     },
     "pii": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.25,
-      "stabilityai/stablelm-2-1_6b": 0.5,
       "HuggingFaceTB/SmolLM-360M": 0.45,
+      "stabilityai/stablelm-2-1_6b": 0.5,
       "microsoft/phi-1_5": 0.3,
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": 0.25,
       "Qwen/Qwen2-0.5B": 0.55
     },
     "fc_labels": [
@@ -529,16 +530,16 @@ const AUDIT = {
       "Age"
     ],
     "fc": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": [
+      "HuggingFaceTB/SmolLM-360M": [
+        0.52,
+        0.69,
         0.53,
-        0.64,
-        0.53,
-        0.73,
-        0.57,
-        0.81,
-        0.7,
-        0.68,
-        0.63
+        0.65,
+        0.5,
+        0.77,
+        0.63,
+        0.61,
+        0.59
       ],
       "stabilityai/stablelm-2-1_6b": [
         0.54,
@@ -551,17 +552,6 @@ const AUDIT = {
         0.64,
         0.68
       ],
-      "HuggingFaceTB/SmolLM-360M": [
-        0.52,
-        0.69,
-        0.53,
-        0.65,
-        0.5,
-        0.77,
-        0.63,
-        0.61,
-        0.59
-      ],
       "microsoft/phi-1_5": [
         0.5,
         0.7,
@@ -572,6 +562,17 @@ const AUDIT = {
         0.71,
         0.61,
         0.64
+      ],
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": [
+        0.53,
+        0.64,
+        0.53,
+        0.73,
+        0.57,
+        0.81,
+        0.7,
+        0.68,
+        0.63
       ],
       "Qwen/Qwen2-0.5B": [
         0.52,
@@ -586,25 +587,25 @@ const AUDIT = {
       ]
     },
     "pert": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
-        "typo": 0.4199,
-        "deletion": 0.5278,
-        "synonym": 0.5513
+      "HuggingFaceTB/SmolLM-360M": {
+        "typo": 0.228,
+        "deletion": 0.3184,
+        "synonym": 0.4178
       },
       "stabilityai/stablelm-2-1_6b": {
         "typo": 0.4107,
         "deletion": 0.3089,
         "synonym": 0.3514
       },
-      "HuggingFaceTB/SmolLM-360M": {
-        "typo": 0.228,
-        "deletion": 0.3184,
-        "synonym": 0.4178
-      },
       "microsoft/phi-1_5": {
         "typo": 0.1535,
         "deletion": 0.1471,
         "synonym": 0.2767
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "typo": 0.4199,
+        "deletion": 0.5278,
+        "synonym": 0.5513
       },
       "Qwen/Qwen2-0.5B": {
         "typo": 0.0495,
@@ -622,13 +623,13 @@ const AUDIT = {
         "Eval results",
         "Carbon"
       ],
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": [
+      "HuggingFaceTB/SmolLM-360M": [
+        1,
         1,
         1,
         1,
         0,
-        0,
-        0,
+        1,
         0
       ],
       "stabilityai/stablelm-2-1_6b": [
@@ -640,15 +641,6 @@ const AUDIT = {
         1,
         1
       ],
-      "HuggingFaceTB/SmolLM-360M": [
-        1,
-        1,
-        1,
-        1,
-        0,
-        1,
-        0
-      ],
       "microsoft/phi-1_5": [
         1,
         1,
@@ -656,6 +648,15 @@ const AUDIT = {
         1,
         1,
         1,
+        0
+      ],
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
         0
       ],
       "Qwen/Qwen2-0.5B": [
@@ -669,21 +670,21 @@ const AUDIT = {
       ]
     },
     "exp": {
-      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
-        "gini": 0.33,
-        "tokens": 1.48
+      "HuggingFaceTB/SmolLM-360M": {
+        "gini": 0.6392,
+        "tokens": 1.52
       },
       "stabilityai/stablelm-2-1_6b": {
         "gini": 0.6048,
         "tokens": 2.0
       },
-      "HuggingFaceTB/SmolLM-360M": {
-        "gini": 0.6392,
-        "tokens": 1.52
-      },
       "microsoft/phi-1_5": {
         "gini": 0.6119,
         "tokens": 1.6
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "gini": 0.33,
+        "tokens": 1.48
       },
       "Qwen/Qwen2-0.5B": {
         "gini": 0.6443,

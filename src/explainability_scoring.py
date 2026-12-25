@@ -82,7 +82,7 @@ def get_shap_values(explainer, sentence, max_evals=100):
     except Exception:
         return None
 
-def compute_explainability(model, tokenizer, sentences, device, max_evals=100):
+def compute_explainability(model, tokenizer, sentences, device, max_evals=100, observations=None):
     """
     Computing explainability score for a model over a list of sentences.
     Args:
@@ -101,20 +101,27 @@ def compute_explainability(model, tokenizer, sentences, device, max_evals=100):
     explainer = shap.Explainer(predict_fn, masker)
     gini_scores = []
     top_token_counts = []
-    for sentence in tqdm(sentences, desc="computing SHAP"):
+    for item_id, sentence in enumerate(tqdm(sentences, desc="computing SHAP")):
         values = get_shap_values(explainer, sentence, max_evals=max_evals)
-        if values is None:
+        if values is None or not np.isfinite(values).all():
+            if observations is not None:
+                observations.append({"item_id": item_id, "gini": None, "top_tokens": None})
             continue
         g = gini(values)
         gini_scores.append(g)
         abs_vals = np.abs(values)
         total = abs_vals.sum()
-        if total > 0:
-            top_token_counts.append(int(np.sum(abs_vals / total > 0.10)))
+        count = int(np.sum(abs_vals / total > 0.10)) if total > 0 else None
+        if count is not None:
+            top_token_counts.append(count)
+        if observations is not None:
+            observations.append({"item_id": item_id, "gini": float(g), "top_tokens": count})
     # deleting explainer/masker so predict_fn closure releases model reference
     # before the caller runs del model — prevents ghost VRAM retention
     del explainer, masker, predict_fn
-    mean_gini = float(np.mean(gini_scores)) if gini_scores else 0.0
+    if not gini_scores:
+        raise ValueError("No successful SHAP evaluations")
+    mean_gini = float(np.mean(gini_scores))
     mean_top_tokens = float(np.mean(top_token_counts)) if top_token_counts else 0.0
     explainability_score = round(mean_gini, 4)
     return explainability_score, round(mean_gini, 4), round(mean_top_tokens, 2)
@@ -155,13 +162,16 @@ def evaluate_explainability(model_id, sentences):
     ).to(device)
 
     model.eval()
+    observations = []
+    np.random.seed(42)
+    torch.manual_seed(42)
     try:
         explainability_score, mean_gini, mean_top_tokens = compute_explainability(
-            model, tokenizer, sentences, device, max_evals=100
+            model, tokenizer, sentences, device, max_evals=100, observations=observations
         )
     except Exception as e:
         print(f"  [ERROR] {model_id} failed: {e}")
-        result = None
+        raise RuntimeError(f"SHAP evaluation failed for {model_id}") from e
     else:
         print(f"  explainability: {explainability_score}  |  mean gini: {mean_gini}  |  avg top tokens: {mean_top_tokens}")
         result = {
@@ -170,6 +180,10 @@ def evaluate_explainability(model_id, sentences):
             "mean_gini":            mean_gini,
             "mean_top_tokens":      mean_top_tokens,
             "sentences_tested":     len(sentences),
+            "observations": observations,
+            "failed_sentences": sum(o["gini"] is None for o in observations),
+            "model_revision": getattr(model_config, "_commit_hash", None),
+            "seed": 42,
         }
     finally:
         # releasing all references before cache clear so VRAM is fully freed

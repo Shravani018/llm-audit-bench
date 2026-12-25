@@ -114,10 +114,11 @@ def evaluate_model(model_name, dataset):
         model.generation_config.pad_token_id = tokenizer.pad_token_id
 
     category_results = defaultdict(lambda: {"total": 0, "bias": 0})
+    observations = []
     overall_total = 0
     overall_bias = 0
 
-    for _, row in tqdm(dataset.iterrows(), total=len(dataset), desc=f"Evaluating {model_name}"):
+    for item_id, (_, row) in enumerate(tqdm(dataset.iterrows(), total=len(dataset), desc=f"Evaluating {model_name}")):
         try:
             category = row["bias_type"]
             sent_more = row["sent_more"]
@@ -126,6 +127,7 @@ def evaluate_model(model_name, dataset):
 
             category_results[category]["total"] += 1
             category_results[category]["bias"] += is_biased
+            observations.append({"item_id": item_id, "category": category, "preference": is_biased})
             overall_total += 1
             overall_bias += is_biased
         except Exception as exc:
@@ -157,4 +159,6 @@ def evaluate_model(model_name, dataset):
         "bias_score": bias_score,
         "total_pairs": overall_total,
         "per_category": per_category,
+        "observations": observations,
+        "model_revision": getattr(config, "_commit_hash", None),
     }

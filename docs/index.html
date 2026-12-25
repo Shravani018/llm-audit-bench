@@ -563,7 +563,7 @@ document.querySelectorAll('.lcard').forEach(el => {
 
 const controls = document.getElementById('weights');
 const labels = {transparency:'Transparency', fairness:'Fairness', robustness:'Robustness', explainability:'Explainability', privacy:'Privacy'};
-const defaultWeights = {transparency:.15, fairness:.25, robustness:.25, explainability:.20, privacy:.15};
+const defaultWeights = AUDIT.weights;
 const scored = Object.keys(defaultWeights);
 
 for (const [key,value] of Object.entries(defaultWeights)) {

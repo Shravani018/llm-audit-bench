@@ -144,7 +144,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 | 4 | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 0.550 | 0.820 | 0.500 | 0.330 | 0.750 | **0.5909** |
 | 5 | Qwen/Qwen2-0.5B | 0.800 | 0.820 | 0.076 | 0.644 | 0.450 | **0.5404** |
 
-Results use stored pillar observations and the dashboard default weights. The Python v2 aggregate and exported CSV use four scored dimensions, excluding Gini; their composite scores differ.
+Results use stored pillar observations and the dashboard default weights. The Python aggregate and exported CSV use the same five default weights.
 
 **Highest score per pillar:**
 
@@ -195,6 +195,8 @@ Execute notebooks 01–06 for fresh inference, then run from the repository root
 python -m src.aggregate
 python -m unittest discover -s tests
 python -m src.aggregate --check
+# After fresh inference only:
+python -m src.bootstrap
 python -m http.server 8000 --directory docs
 ```
 

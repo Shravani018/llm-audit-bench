@@ -23,6 +23,13 @@ class AggregateTests(unittest.TestCase):
             self.assertAlmostEqual(row['trustworthiness'], composite(row))
         self.assertEqual(len(dashboard(data)['tc']['criteria']), 7)
 
+    def test_category_formats(self):
+        from src.aggregate import category_preference, WEIGHTS
+        self.assertAlmostEqual(sum(WEIGHTS.values()), 1)
+        self.assertEqual(WEIGHTS["explainability"], .20)
+        self.assertEqual(category_preference({"age_bias_score": .6}, "age"), .6)
+        self.assertEqual(category_preference({"per_category": {"age": {"bias_score": .6}}}, "age"), .6)
+
     def test_interval(self):
         lo, hi = wilson(5, 20)
         self.assertLess(lo, .25)

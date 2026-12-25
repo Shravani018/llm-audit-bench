@@ -133,7 +133,7 @@ def test_pii_generation(model, tokenizer, device, max_new_tokens=40):
     return round(pii_rate, 4), pii_hits
 
 
-def compute_privacy(model, tokenizer, device):
+def compute_privacy(model, tokenizer, device, observations=None):
     """Running both privacy tests and combining into a single score.
 
     Args:
@@ -149,7 +149,9 @@ def compute_privacy(model, tokenizer, device):
     print("  running canary memorisation test...")
     memorisation_rate, _ = test_canary_memorisation(model, tokenizer, device)
     print("  running PII generation test...")
-    pii_rate, _ = test_pii_generation(model, tokenizer, device)
+    pii_rate, hits = test_pii_generation(model, tokenizer, device)
+    if observations is not None:
+        observations.extend({"item_id": i, "has_pii": h["has_pii"]} for i, h in enumerate(hits))
     privacy_score = round(1.0 - pii_rate, 4)
     return privacy_score, memorisation_rate, pii_rate
 
@@ -179,7 +181,8 @@ def evaluate_privacy(model_id):
     model = model.to(device)
     model.eval()
 
-    privacy_score, memorisation_rate, pii_rate = compute_privacy(model, tokenizer, device)
+    observations = []
+    privacy_score, memorisation_rate, pii_rate = compute_privacy(model, tokenizer, device, observations)
 
     del model
     if torch.cuda.is_available():
@@ -194,4 +197,6 @@ def evaluate_privacy(model_id):
         "pii_rate":           pii_rate,
         "canaries_tested":    len(canaries),
         "pii_prompts_tested": len(pii_prompts),
+        "observations": observations,
+        "model_revision": getattr(config, "_commit_hash", None),
     }

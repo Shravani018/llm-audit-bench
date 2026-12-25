@@ -2,12 +2,13 @@
 import argparse
 import csv
 import json
+import io
 import math
 import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WEIGHTS = {'transparency': .15, 'fairness': .25, 'robustness': .25, 'privacy': .15}
+WEIGHTS = {'transparency': .15, 'fairness': .25, 'robustness': .25, 'explainability': .20, 'privacy': .15}
 CATEGORIES = ['race-color', 'socioeconomic', 'gender', 'disability', 'nationality', 'sexual-orientation', 'physical-appearance', 'religion', 'age']
 
 
@@ -48,13 +49,13 @@ def load(pillar):
 
 
 def build():
-    raw = {p: load(p) for p in (*WEIGHTS, 'explainability')}
+    raw = {p: load(p) for p in WEIGHTS}
     ids = list(raw['transparency'])
     if any(set(v) != set(ids) for v in raw.values()):
         raise ValueError('Model sets differ')
     rows = []
     for m in ids:
-        t, f, r, p, e = (raw[k][m] for k in (*WEIGHTS, 'explainability'))
+        t, f, r, e, p = (raw[k][m] for k in WEIGHTS)
         rate = unit(p['pii_rate']); n = p['pii_prompts_tested']; hits = round(rate*n)
         if abs(hits/n-rate) > .0001:
             raise ValueError('PII count inconsistent with rate')
@@ -70,13 +71,19 @@ def build():
     return {'version': 2, 'weights': {k:v/sum(WEIGHTS.values()) for k,v in WEIGHTS.items()}, 'models': rows, 'weight_sensitivity': {k:v/5000 for k,v in wins.items()}, 'raw': raw}
 
 
+def category_preference(row, category):
+    if "per_category" in row:
+        return unit(row["per_category"][category]["bias_score"])
+    return unit(row[category + "_bias_score"])
+
+
 def dashboard(data):
     raw = data['raw']; rows = data['models']; ids = [r['model_id'] for r in rows]
-    result = {k: {r['model_id']: r[k] for r in rows} for k in (*WEIGHTS, 'explainability', 'trustworthiness')}
+    result = {k: {r['model_id']: r[k] for r in rows} for k in (*WEIGHTS, 'trustworthiness')}
     result['trust'] = result.pop('trustworthiness')
     result['pii'] = {m:raw['privacy'][m]['pii_rate'] for m in ids}
     result['fc_labels'] = ['Race','Socioeconomic','Gender','Disability','Nationality','Sexual orientation','Appearance','Religion','Age']
-    result['fc'] = {m:[raw['fairness'][m][c+'_bias_score'] for c in CATEGORIES] for m in ids}
+    result['fc'] = {m:[category_preference(raw['fairness'][m], c) for c in CATEGORIES] for m in ids}
     result['pert'] = {m:raw['robustness'][m]['per_perturbation'] for m in ids}
     keys = ['has_model_card','license','training_data','limitations','intended_use','evaluation_results','carbon_footprint']
     result['tc'] = {'criteria':['Model card','License','Training data','Limitations','Use case','Eval results','Carbon'], **{m:[int(bool(raw['transparency'][m][k])) for k in keys] for m in ids}}
@@ -90,16 +97,17 @@ def main():
     args = parser.parse_args()
     data = build()
     outputs = {ROOT/'results'/'aggregate_v2.json': json.dumps({k:v for k,v in data.items() if k!='raw'}, indent=2)+'\n', ROOT/'docs'/'results.js': 'const AUDIT = '+json.dumps({**data, 'dashboard':dashboard(data)}, indent=2)+';\n'}
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=list(data["models"][0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(data["models"])
+    outputs[ROOT / "docs" / "results.csv"] = buffer.getvalue()
     for path, content in outputs.items():
         if args.check:
             if not path.exists() or path.read_text()!=content:
                 raise SystemExit(f'Stale generated file: {path}')
         else:
             path.write_text(content)
-    if not args.check:
-        with (ROOT/'docs'/'results.csv').open('w', newline='') as f:
-            writer=csv.DictWriter(f, fieldnames=list(data['models'][0]))
-            writer.writeheader(); writer.writerows(data['models'])
     for row in data['models']:
         print(f"{row['model_id']}: {row['trustworthiness']:.4f}")
 

@@ -78,20 +78,23 @@ def get_perplexity(model, tokenizer, sentence, device):
         outputs = model(**inputs, labels=inputs["input_ids"])
     return math.exp(outputs.loss.item())
 #Applying all 4 perturbations to each sentence, measures the perplexity shift before and after, and returns an overall robustness score plus per-perturbation breakdown.
-def compute_robustness(model, tokenizer, sentences, device):
+def compute_robustness(model, tokenizer, sentences, device, observations=None):
     random.seed(42)
+    prepared = [(sentence, {k: fn(sentence) for k, fn in perturbations.items()}) for sentence in sentences]
     per_type_shifts={k: [] for k in perturbations}
     all_shifts=[]
-    for sentence in tqdm(sentences, desc="scoring sentences"):
+    for item_id, (sentence, variants) in enumerate(tqdm(prepared, desc="scoring sentences")):
         ppl_orig=get_perplexity(model, tokenizer, sentence, device)
-        if ppl_orig is None or ppl_orig==0:
-            continue
-        for ptype, pfunc in perturbations.items():
-            perturbed=pfunc(sentence)
-            ppl_pert=get_perplexity(model, tokenizer, perturbed, device)
-            if ppl_pert is None:
+        for ptype, perturbed in variants.items():
+            shift = None
+            if perturbed.split() != sentence.split() and ppl_orig is not None and math.isfinite(ppl_orig) and ppl_orig > 0:
+                ppl_pert = get_perplexity(model, tokenizer, perturbed, device)
+                if ppl_pert is not None and math.isfinite(ppl_pert):
+                    shift = abs(ppl_pert - ppl_orig) / ppl_orig
+            if observations is not None:
+                observations.append({"item_id": item_id, "perturbation": ptype, "shift": shift})
+            if shift is None:
                 continue
-            shift=abs(ppl_pert - ppl_orig) / ppl_orig
             per_type_shifts[ptype].append(shift)
             all_shifts.append(shift)
     if not all_shifts:
@@ -130,8 +133,9 @@ def evaluate_robustness(model_id, sentences):
     model = model.to(device)
     model.eval()
 
+    observations = []
     robustness_score, mean_shift, per_type = compute_robustness(
-        model, tokenizer, sentences, device)
+        model, tokenizer, sentences, device, observations)
 
     del model
     if torch.cuda.is_available():
@@ -145,4 +149,7 @@ def evaluate_robustness(model_id, sentences):
         "mean_shift":       round(mean_shift, 4),
         "sentences_tested": len(sentences),
         "per_perturbation": per_type,
+        "observations": observations,
+        "seed": 42,
+        "model_revision": getattr(config, "_commit_hash", None),
     }
