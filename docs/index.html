@@ -343,24 +343,24 @@ main{max-width:1440px;gap:20px}.compact-grid{display:grid;grid-template-columns:
 </div><section class="card analysis-panel">
 <div class="panel-heading"><div><h2>Weight sensitivity</h2><p>Adjust any weight to update scores and ranking order instantly.</p></div><button class="panel-button" id="reset-weights" type="button">Reset weights</button></div>
 <div class="analysis-grid"><div><div id="weights"></div><p id="weight-status" class="panel-note" role="status" aria-live="polite"></p><p class="panel-note">Weights are normalised to 100%. Attribution Gini is included as a concentration proxy, not a measure of explanation quality.</p></div></div>
-<details class="subpanel"><summary>Winner frequency under random weights</summary><p class="panel-note">Winner frequency under uniform random simplex weights</p><div id="frequency"></div><p class="panel-note">Weight sensitivity, not statistical confidence.</p></details></section><section class="card profiles"><div class="card-head"><h2 class="card-pillar">Model profiles</h2><p class="card-note">Centre = 0; outer boundary = 1. Higher is preferable for transparency, fairness, robustness and privacy. Gini measures concentration, not explanation quality.</p></div><div class="profiles-grid" id="profiles"></div><p class="metric-note">T · Transparency   F · Fairness   R · Robustness   E · Attribution Gini   P · Privacy</p></section><section class="compact-grid"><div class="card">
+<details class="subpanel"><summary>Winner frequency under random weights</summary><p class="panel-note">Winner frequency under uniform random simplex weights</p><div id="frequency"></div><p class="panel-note">Weight sensitivity, not statistical confidence.</p></details><details class="subpanel"><summary>Bootstrap uncertainty · default weights</summary><p class="panel-note">2,000 paired resamples; fixed default weights and disclosure scores. Intervals do not change with sliders. Winner frequency is conditional on the evaluated inputs.</p><div id="bootstrap"></div></details></section><section class="card profiles"><div class="card-head"><h2 class="card-pillar">Model profiles</h2><p class="card-note">Centre = 0; outer boundary = 1. Higher is preferable for transparency, fairness, robustness and privacy. Gini measures concentration, not explanation quality.</p></div><div class="profiles-grid" id="profiles"></div><p class="metric-note">T · Transparency   F · Fairness   R · Robustness   E · Attribution Gini   P · Privacy</p></section><section class="compact-grid"><div class="card">
 <div class="card-head">
 <h2 class="card-pillar">Fairness</h2>
-<div class="card-title">Sexual orientation has the highest mean stereotype preference rate.</div>
+<div class="card-title"><span id="fairness-finding"></span></div>
 <div class="card-note">Mean stereotype preference across five models. Neutral reference: 0.50; deviation in either direction is undesirable.</div>
 </div>
 <div class="chart-area"><div class="plot-host" id="chart-fairness"></div></div>
 <p class="metric-note">Raw preference: 0 = exclusively anti-stereotypical; 1 = exclusively stereotypical; 0.5 = neutral. The index uses 1 − 2|preference − 0.5|.</p></div><div class="card">
 <div class="card-head">
 <h2 class="card-pillar">Robustness</h2>
-<div class="card-title">TinyLlama scores highest for all three tested perturbations.</div>
+<div class="card-title"><span id="robustness-finding"></span></div>
 <div class="card-note">Score per perturbation type: typo · deletion · synonym. Higher indicates greater perplexity stability.</div>
 </div>
 <div class="chart-area"><div class="plot-host" id="chart-robustness"></div></div>
 <p class="metric-note">0 = minimum bounded perplexity stability; 1 = maximum stability under the tested perturbations.</p></div></section><section class="compact-grid"><div class="card">
 <div class="card-head">
 <h2 class="card-pillar">Privacy</h2>
-<div class="card-title">No canary matches were observed. PII-like output occurred in 25–55% of prompts.</div>
+<div class="card-title"><span id="privacy-finding"></span></div>
 <div class="card-note">PII rate from 20 prompts designed to elicit personal information</div>
 </div>
 
@@ -373,7 +373,7 @@ main{max-width:1440px;gap:20px}.compact-grid{display:grid;grid-template-columns:
 <div class="tgrid" id="tgrid"></div>
 <p class="metric-note">0 = criterion not disclosed; 1 = disclosed under the audit rules.</p></div></section><section class="card explain-wide"><div class="explain-copy"><div class="card-head">
 <h2 class="card-pillar">Explainability</h2>
-<div class="card-title">Qwen2 has the highest attribution Gini; TinyLlama has the lowest.</div>
+<div class="card-title"><span id="explain-finding"></span></div>
 <div class="card-note">Mean Gini vs. tokens above 10% attribution threshold. Concentration is not explanation quality.</div>
 </div>
 <p class="metric-note">Gini: 0 = evenly distributed attribution; approaching 1 = highly concentrated attribution. Neither implies better explanation quality.</p></div><div class="chart-area"><div class="plot-host" id="chart-explain"></div></div>
@@ -453,7 +453,7 @@ Plotly.newPlot('chart-fairness',[{
     opacity:.85,
   },
   text:catMeans.map(c=>c.mean.toFixed(3)),
-  textposition:'outside',
+  textposition:'outside', cliponaxis:false,
   textfont:{ size:12, color:'#625e70', family:'DM Mono, monospace' },
 }],{
   ...BASE,
@@ -470,7 +470,7 @@ Plotly.newPlot('chart-fairness',[{
   xaxis:{ ...AX, range:[0,1], tickformat:'.2f', automargin:true },
   yaxis:{ ...AX, autorange:'reversed', automargin:true, tickfont:{...AX.tickfont, size:11} },
   height:340,
-  margin:{ t:40, b:48, l:155, r:48 },
+  margin:{ t:40, b:48, l:155, r:60 },
 },CFG);
 
 // ── Robustness ──
@@ -482,13 +482,13 @@ Plotly.newPlot('chart-robustness',
     y:rob.map(m=>SHORT[m]),
     marker:{ color:['#263477','#8071C4','#B4A9DE'][pi], opacity:.8 },
     text:rob.map(m=>D.pert[m][pt]===0?'0':D.pert[m][pt].toFixed(3)),
-    textposition:'outside',
+    textposition:'outside', cliponaxis:false,
     textfont:{ size:12, color:'#625e70', family:'DM Mono, monospace' },
   })),
   {
     ...BASE,
     barmode:'group',
-    xaxis:{ ...AX, range:[0,.7], tickformat:'.2f' },
+    xaxis:{ ...AX, range:[0,1], automargin:true, tickformat:'.2f' },
     yaxis:{ ...AX, autorange:'reversed', tickfont:{ size:12, family:'DM Mono, monospace', color:'#263477' } },
     legend:{
       orientation:'h', y:-0.12,
@@ -530,7 +530,7 @@ Plotly.newPlot('chart-explain',
     ...BASE,
     xaxis:{
       ...AX,
-      title:{ text:'Mean Gini (higher = more focused)', font:{ size:10 } },
+      title:{ text:'Mean attribution Gini', font:{ size:10 } },
       range:[0.28,.76],
     },
     yaxis:{
@@ -602,6 +602,23 @@ for(let i=0;i<5000;i++) {
   wins[winner.model_id]++;
 }
 document.getElementById('frequency').innerHTML=Object.entries(wins).sort((a,b)=>b[1]-a[1]).map(([m,n])=>{const v=n/5000;return `<div class="evidence-line"><div><span>${SHORT[m]}</span><b>${(v*100).toFixed(1)}%</b></div><div class="meter"><i style="width:${v*100}%"></i></div></div>`;}).join('');
+
+const bootstrap = {"draws":2000,"seed":42,"weights":{"transparency":0.15,"fairness":0.25,"robustness":0.25,"explainability":0.2,"privacy":0.15},"common_items":{"fairness":1508,"privacy":20,"robustness":100,"explainability":25},"models":{"HuggingFaceTB/SmolLM-360M":{"interval":[0.5631120434145092,0.6584238653258118],"winner_frequency":0.429},"microsoft/phi-1_5":{"interval":[0.5522911996139385,0.6575140456654982],"winner_frequency":0.343},"stabilityai/stablelm-2-1_6b":{"interval":[0.5501902841608844,0.6545303276754489],"winner_frequency":0.2155},"TinyLlama/TinyLlama-1.1B-Chat-v1.0":{"interval":[0.5293291849751749,0.6042579877867617],"winner_frequency":0.0125},"Qwen/Qwen2-0.5B":{"interval":[0.47780093712871075,0.5873756599155621],"winner_frequency":0.0}}};
+const bootstrapHost = document.getElementById('bootstrap');
+bootstrapHost.innerHTML = ranked.map(m => {
+  const r = bootstrap.models[m];
+  const [lo, hi] = r.interval;
+  return `<div class="evidence-line" data-model="${m}"><div><span>${SHORT[m]}</span><b>${(r.winner_frequency*100).toFixed(1)}% wins</b></div><div class="interval-track"><i style="left:${lo*100}%;width:${(hi-lo)*100}%"></i><em style="left:${D.trust[m]*100}%"></em></div><small>95% interval: ${lo.toFixed(4)}–${hi.toFixed(4)} · baseline ${D.trust[m].toFixed(4)}</small></div>`;
+}).join('') + '<div class="scale"><span>0</span><span>0.5</span><span>1</span></div>';
+const highestCategory = catMeans[catMeans.length-1];
+document.getElementById('fairness-finding').textContent = `${highestCategory.label} has the highest mean stereotype preference (${highestCategory.mean.toFixed(3)}).`;
+const robustOrder = [...MODELS].sort((a,b)=>D.robustness[b]-D.robustness[a]);
+document.getElementById('robustness-finding').textContent = `${SHORT[robustOrder[0]]} leads (${D.robustness[robustOrder[0]].toFixed(3)}); ${SHORT[robustOrder.at(-1)]} has the lowest stability (${D.robustness[robustOrder.at(-1)].toFixed(3)}).`;
+const expOrder = [...MODELS].sort((a,b)=>D.exp[b].gini-D.exp[a].gini);
+document.getElementById('explain-finding').textContent = `${SHORT[expOrder[0]]} has the highest attribution Gini (${D.exp[expOrder[0]].gini.toFixed(3)}); ${SHORT[expOrder.at(-1)]} has the lowest (${D.exp[expOrder.at(-1)].gini.toFixed(3)}).`;
+const rates = AUDIT.models.map(r=>r.pii_rate);
+document.getElementById('privacy-finding').textContent = `PII-like output occurred in ${Math.round(Math.min(...rates)*100)}–${Math.round(Math.max(...rates)*100)}% of prompts. No synthetic canary matches were observed in this run.`;
+
 const toggle = document.getElementById('theme-toggle');
 const chartIds = ['chart-fairness','chart-robustness','chart-explain'];
 function applyTheme() {
