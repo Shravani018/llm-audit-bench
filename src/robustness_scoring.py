@@ -127,7 +127,7 @@ def evaluate_robustness(model_id, sentences):
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         config=config,
-        dtype=torch.float32,
+        torch_dtype=torch.float32,
         trust_remote_code=True
     )
     model = model.to(device)

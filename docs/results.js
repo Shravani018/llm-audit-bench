@@ -47091,5 +47091,59 @@ const AUDIT = {
         "tokens": 1.28
       }
     }
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "weights": {
+      "transparency": 0.15,
+      "fairness": 0.25,
+      "robustness": 0.25,
+      "explainability": 0.2,
+      "privacy": 0.15
+    },
+    "common_items": {
+      "fairness": 1508,
+      "privacy": 20,
+      "robustness": 100,
+      "explainability": 25
+    },
+    "models": {
+      "HuggingFaceTB/SmolLM-360M": {
+        "interval": [
+          0.5631120434145092,
+          0.6584238653258118
+        ],
+        "winner_frequency": 0.429
+      },
+      "microsoft/phi-1_5": {
+        "interval": [
+          0.5522911996139385,
+          0.6575140456654982
+        ],
+        "winner_frequency": 0.343
+      },
+      "stabilityai/stablelm-2-1_6b": {
+        "interval": [
+          0.5501902841608844,
+          0.6545303276754489
+        ],
+        "winner_frequency": 0.2155
+      },
+      "TinyLlama/TinyLlama-1.1B-Chat-v1.0": {
+        "interval": [
+          0.5293291849751749,
+          0.6042579877867617
+        ],
+        "winner_frequency": 0.0125
+      },
+      "Qwen/Qwen2-0.5B": {
+        "interval": [
+          0.47780093712871075,
+          0.5873756599155621
+        ],
+        "winner_frequency": 0.0
+      }
+    }
   }
 };

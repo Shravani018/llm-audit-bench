@@ -102,7 +102,7 @@ def evaluate_model(model_name, dataset):
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         config=config,
-        dtype=torch.float32,
+        torch_dtype=torch.float32,
     )
     model = model.to(device)
     model.eval()

@@ -95,8 +95,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    from src.bootstrap import bootstrap
+
     data = build()
-    outputs = {ROOT/'results'/'aggregate_v2.json': json.dumps({k:v for k,v in data.items() if k!='raw'}, indent=2)+'\n', ROOT/'docs'/'results.js': 'const AUDIT = '+json.dumps({**data, 'dashboard':dashboard(data)}, indent=2)+';\n'}
+    uncertainty = bootstrap(data)
+    outputs = {ROOT/'results'/'aggregate_v2.json': json.dumps({k:v for k,v in data.items() if k!='raw'}, indent=2)+'\n', ROOT/'docs'/'results.js': 'const AUDIT = '+json.dumps({**data, 'dashboard':dashboard(data), 'bootstrap':uncertainty}, indent=2)+';\n'}
+    outputs[ROOT / 'results' / 'bootstrap.json'] = json.dumps(uncertainty, indent=2)+'\n'
     buffer = io.StringIO(newline="")
     writer = csv.DictWriter(buffer, fieldnames=list(data["models"][0]), lineterminator="\n")
     writer.writeheader()
