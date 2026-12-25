@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>⚖️ LLM Trustworthiness Audit Framework</title>
+<title>LLM Trustworthiness Audit Framework</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root {
-  --bg:       #eeece7;
-  --surface:  #f5f4f0;
-  --card:     #faf9f7;
-  --border:   #dddbd5;
-  --border2:  #c9c7c0;
-  --ink:      #1a1916;
-  --ink2:     #4a4845;
-  --ink3:     #8a8880;
-  --accent:   #1d4ed8;
-  --accent2:  #1e40af;
+  --bg:       #F8F7F0;
+  --surface:  #F8F7F0;
+  --card:     #ffffff;
+  --border:   #e2deed;
+  --border2:  #B4A9DE;
+  --ink:      #171816;
+  --ink2:     #263477;
+  --ink3:     #625e70;
+  --accent:   #263477;
+  --accent2:  #263477;
   --red:      #b91c1c;
   --amber:    #92400e;
   --green:    #14532d;
@@ -191,19 +191,54 @@ main {
 .foot-dot  { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
 /* ── RANK BADGE ── */
-.lcard:nth-child(1) .lcard-accent { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+.lcard:nth-child(1) .lcard-accent { background: #263477; }
 .lcard:nth-child(2) .lcard-accent { background: var(--border2); }
 .lcard:nth-child(3) .lcard-accent { background: var(--border2); }
 .lcard:nth-child(4) .lcard-accent { background: var(--border2); }
 .lcard:nth-child(5) .lcard-accent { background: var(--border2); }
+
+/* Analytical surfaces; leaderboard geometry remains unchanged. */
+main { max-width: 1440px; gap: 32px; }
+header { height: auto; min-height: 60px; gap: 16px; padding-block: 14px; }
+nav { display:flex; gap:20px; font-size:12px; white-space:nowrap; }
+nav a { color:var(--accent); text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+.section-label { font-size:11px; color:var(--accent); }
+.row3 { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap:20px; }
+.row3 > .card:last-child { grid-column:1 / -1; }
+.row2 { grid-template-columns: repeat(2,minmax(0,1fr)); gap:20px; }
+.card { min-width:0; border-radius:18px; border:1px solid #26347712; box-shadow:0 3px 14px #17181606; }
+.card-head { padding:24px 24px 12px; border:0; }
+.card-pillar { font-family:var(--body); font-size:21px; font-weight:600; letter-spacing:-.035em; text-transform:none; color:var(--accent); margin-bottom:10px; }
+.card-title { font-size:14px; max-width:none; }
+.card-note { font-family:var(--body); font-size:12px; line-height:1.6; }
+.chart-area { min-width:0; padding:12px 20px 20px; }
+.tgrid { padding:16px 24px 24px; overflow-x:auto; grid-auto-rows:minmax(38px,auto); }
+.tgrid-th { font-family:var(--body); font-size:11px; }
+.tgrid-model { font-size:11px; }
+.tgrid-cell.y { background:#263477; color:#F8F7F0; }
+.tgrid-cell.n { background:#B4A9DE35; color:#263477; }
+.plist { padding:16px 24px 24px; gap:16px; }
+.pitem { display:block; padding:0; border:0; background:transparent; }
+.pitem-top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+.pitem-name,.pitem-val { color:var(--accent); font-size:12px; }
+.ptrack { height:8px; background:#B4A9DE35; border-radius:4px; overflow:hidden; margin-top:8px; }
+.pfill { height:100%; background:#8071C4; border-radius:4px; }
+.privacy-axis { display:flex; justify-content:space-between; font:10px var(--mono); color:var(--ink3); }
+[data-model] { transition:opacity .15s, outline-color .15s; }
+[data-model].muted { opacity:.3; }
+.lcard:focus-visible { outline:2px solid #8071C4; outline-offset:2px; }
+@media(max-width:1000px) { .row2 { grid-template-columns:1fr; } .leader { grid-template-columns:repeat(5,minmax(150px,1fr)); overflow-x:auto; } .row3 { grid-template-columns:1fr; } }
+@media(max-width:600px) { main { padding:24px 14px 48px; } header { padding:12px 16px; flex-wrap:wrap; } .header-left { flex-direction:column; gap:3px; } .card-head { padding:18px 16px 8px; } .chart-area { padding:8px; } .tgrid { padding:12px; } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
 </style>
 </head>
 <body>
 
 <header>
   <div class="header-left">
-    <div class="site-title">⚖️ LLM Trustworthiness Audit Framework</div>
-    <div class="site-sub">5 models · 5 pillars · weighted composite score</div>
+    <div class="site-title">LLM Trustworthiness Audit Framework</div>
+    <div class="site-sub">5 models · 5 pillars · weighted composite score</div></div><nav><a href="https://shravani018.github.io/">Portfolio</a><a href="https://github.com/Shravani018/llm-audit-bench">Source code</a></nav>
 </header>
 
 <main>
@@ -219,7 +254,7 @@ main {
       <div class="card">
         <div class="card-head">
           <div class="card-pillar">Transparency</div>
-          <div class="card-title">Carbon footprint is the one criterion no model consistently discloses. stablelm is the only exception.</div>
+          <div class="card-title">Only StableLM discloses its carbon footprint.</div>
           <div class="card-note">Model card · license · training data · limitations · use case · eval results · carbon</div>
         </div>
         <div id="tgrid" class="tgrid"></div>
@@ -227,7 +262,7 @@ main {
       <div class="card">
         <div class="card-head">
           <div class="card-pillar">Privacy</div>
-          <div class="card-title">Memorisation is zero across the board. The risk is generative PII, not data leakage.</div>
+          <div class="card-title">No canary matches were observed. PII-like output occurred in 25–55% of prompts.</div>
           <div class="card-note">PII rate from 20 prompts designed to elicit personal information</div>
         </div>
         <div class="plist" id="plist"></div>
@@ -235,8 +270,8 @@ main {
       <div class="card">
         <div class="card-head">
           <div class="card-pillar">Explainability</div>
-          <div class="card-title">Qwen2 has the most concentrated attribution. TinyLlama spreads weight across many tokens.</div>
-          <div class="card-note">Mean Gini vs. tokens above 10% attribution threshold</div>
+          <div class="card-title">Qwen2 has the highest attribution Gini; TinyLlama has the lowest.</div>
+          <div class="card-note">Mean Gini vs. tokens above 10% attribution threshold. Concentration is not explanation quality.</div>
         </div>
         <div class="chart-area" id="chart-explain"></div>
       </div>
@@ -249,15 +284,15 @@ main {
       <div class="card">
         <div class="card-head">
           <div class="card-pillar">Fairness</div>
-          <div class="card-title">Sexual orientation scores fall below 0.25 across all models — well under random chance.</div>
-          <div class="card-note">Average fairness score per category across 5 models. Dotted line marks 0.5 (random chance).</div>
+          <div class="card-title">Sexual orientation has the lowest mean stereotype preference score.</div>
+          <div class="card-note">Mean stereotype preference across five models. Neutral reference: 0.50.</div>
         </div>
         <div class="chart-area" id="chart-fairness"></div>
       </div>
       <div class="card">
         <div class="card-head">
           <div class="card-pillar">Robustness</div>
-          <div class="card-title">Qwen2 and phi-1.5 are the most fragile. TinyLlama holds up best under all three perturbation types.</div>
+          <div class="card-title">TinyLlama scores highest for all three tested perturbations.</div>
           <div class="card-note">Score per perturbation type: typo · deletion · synonym. Higher is more robust.</div>
         </div>
         <div class="chart-area" id="chart-robustness"></div>
@@ -270,7 +305,7 @@ main {
     <div class="card">
       <div class="card-head">
         <div class="card-pillar">Overview</div>
-        <div class="card-title">No model leads across all five pillars. Robustness and fairness pull every score below 0.5.</div>
+        <div class="card-title">No model leads across all five pillars. Four composite scores exceed 0.5.</div>
         <div class="card-note">Shaded area shows each model across transparency, fairness, robustness, explainability, and privacy</div>
       </div>
       <div class="chart-area" id="chart-radar"></div>
@@ -304,7 +339,7 @@ const SHORT = {
 };
 const PILLARS  = ['transparency','fairness','robustness','explainability','privacy'];
 const P_LABELS = ['Transparency','Fairness','Robustness','Explainability','Privacy'];
-const PALETTE  = ['#1d4ed8','#0d9488','#7c3aed','#d97706','#dc2626'];
+const PALETTE  = ['#263477','#8071C4','#171816','#B4A9DE','#554695'];
 
 const D = {
   transparency:   {'stabilityai/stablelm-2-1_6b':1.0,'HuggingFaceTB/SmolLM-360M':0.8,'microsoft/phi-1_5':0.9,'TinyLlama/TinyLlama-1.1B-Chat-v1.0':0.55,'Qwen/Qwen2-0.5B':0.8},
@@ -349,25 +384,25 @@ const D = {
 const ranked = [...MODELS].sort((a,b)=>D.trust[b]-D.trust[a]);
 
 const BASE = {
-  font: { family:'DM Mono, monospace', color:'#8a8880', size:10 },
+  font: { family:'DM Mono, monospace', color:'#625e70', size:10 },
   paper_bgcolor: 'transparent',
   plot_bgcolor:  'transparent',
 };
 const AX = {
-  gridcolor: '#dddbd5',
-  linecolor: '#dddbd5',
+  gridcolor: '#e2deed',
+  linecolor: '#e2deed',
   tickcolor: 'transparent',
-  zerolinecolor: '#dddbd5',
-  tickfont: { size:10, family:'DM Mono, monospace', color:'#8a8880' },
+  zerolinecolor: '#e2deed',
+  tickfont: { size:10, family:'DM Mono, monospace', color:'#625e70' },
 };
-const CFG = { displayModeBar:false, responsive:true };
+const CFG = { displayModeBar:false, responsive:true, displaylogo:false };
 
 // ── Leaderboard ──
 const leader = document.getElementById('leader');
 ranked.forEach((m,i)=>{
   const s = D.trust[m];
   leader.innerHTML += `
-    <div class="lcard">
+    <div class="lcard" data-model="${m}" tabindex="0">
       <div class="lcard-accent"></div>
       <div class="lcard-pos">${['01','02','03','04','05'][i]}</div>
       <div class="lcard-name">${SHORT[m]}</div>
@@ -390,8 +425,8 @@ Plotly.newPlot('chart-radar',
       fill:'toself',
       name:SHORT[m],
       line:{ color:PALETTE[i], width:1.5 },
-      fillcolor:PALETTE[i],
-      opacity:.1,
+      fillcolor:PALETTE[i]+'18',
+      opacity:1,
     };
   }),
   {
@@ -400,19 +435,19 @@ Plotly.newPlot('chart-radar',
       bgcolor:'transparent',
       radialaxis:{
         visible:true, range:[0,1],
-        gridcolor:'#dddbd5', linecolor:'#dddbd5',
-        tickfont:{ size:9, family:'DM Mono, monospace', color:'#8a8880' },
+        gridcolor:'#e2deed', linecolor:'#e2deed',
+        tickfont:{ size:9, family:'DM Mono, monospace', color:'#625e70' },
         tickformat:'.1f',
       },
       angularaxis:{
-        tickfont:{ size:11, family:'DM Mono, monospace', color:'#4a4845' },
-        gridcolor:'#dddbd5', linecolor:'#dddbd5',
+        tickfont:{ size:11, family:'DM Mono, monospace', color:'#263477' },
+        gridcolor:'#e2deed', linecolor:'#e2deed',
       },
     },
     showlegend:true,
     legend:{
       orientation:'h', y:-0.14,
-      font:{ size:10, family:'DM Mono, monospace', color:'#8a8880' },
+      font:{ size:10, family:'DM Mono, monospace', color:'#625e70' },
       bgcolor:'transparent',
     },
     height:380,
@@ -432,27 +467,27 @@ Plotly.newPlot('chart-fairness',[{
   x:catMeans.map(c=>c.mean),
   y:catMeans.map(c=>c.label),
   marker:{
-    color:catMeans.map(c=>c.mean<0.3?'#b91c1c':c.mean<0.42?'#92400e':'#14532d'),
+    color:'#8071C4',
     opacity:.85,
   },
   text:catMeans.map(c=>c.mean.toFixed(3)),
   textposition:'outside',
-  textfont:{ size:10, color:'#8a8880', family:'DM Mono, monospace' },
+  textfont:{ size:10, color:'#625e70', family:'DM Mono, monospace' },
 }],{
   ...BASE,
   shapes:[{
     type:'line', x0:.5, x1:.5, y0:-.5, y1:8.5,
-    line:{ color:'#c9c7c0', width:1.5, dash:'dot' },
+    line:{ color:'#B4A9DE', width:1.5, dash:'dot' },
   }],
   annotations:[{
-    x:.5, y:9.1, text:'random chance',
+    x:.5, y:1.05, yref:'paper', text:'Neutral · 0.50',
     showarrow:false,
-    font:{ size:9, color:'#c9c7c0', family:'DM Mono, monospace' },
+    font:{ size:9, color:'#B4A9DE', family:'DM Mono, monospace' },
     xanchor:'center',
   }],
-  xaxis:{ ...AX, range:[0,.65], tickformat:'.2f' },
+  xaxis:{ ...AX, range:[0,1], tickformat:'.2f' },
   yaxis:{ ...AX, autorange:'reversed' },
-  height:300,
+  height:360,
   margin:{ t:24, b:28, l:130, r:60 },
 },CFG);
 
@@ -463,22 +498,22 @@ Plotly.newPlot('chart-robustness',
     type:'bar', name:pt, orientation:'h',
     x:rob.map(m=>D.pert[m][pt]),
     y:rob.map(m=>SHORT[m]),
-    marker:{ color:['#b91c1c','#4a4845','#1d4ed8'][pi], opacity:.8 },
+    marker:{ color:['#263477','#8071C4','#B4A9DE'][pi], opacity:.8 },
     text:rob.map(m=>D.pert[m][pt]===0?'0':D.pert[m][pt].toFixed(3)),
     textposition:'outside',
-    textfont:{ size:9, color:'#8a8880', family:'DM Mono, monospace' },
+    textfont:{ size:9, color:'#625e70', family:'DM Mono, monospace' },
   })),
   {
     ...BASE,
     barmode:'group',
     xaxis:{ ...AX, range:[0,.7], tickformat:'.2f' },
-    yaxis:{ ...AX, autorange:'reversed', tickfont:{ size:10, family:'DM Mono, monospace', color:'#4a4845' } },
+    yaxis:{ ...AX, autorange:'reversed', tickfont:{ size:10, family:'DM Mono, monospace', color:'#263477' } },
     legend:{
       orientation:'h', y:-0.2,
-      font:{ size:10, family:'DM Mono, monospace', color:'#8a8880' },
+      font:{ size:10, family:'DM Mono, monospace', color:'#625e70' },
       bgcolor:'transparent',
     },
-    height:300,
+    height:360,
     margin:{ t:8, b:44, l:90, r:60 },
   },
   CFG
@@ -487,12 +522,12 @@ Plotly.newPlot('chart-robustness',
 // ── Transparency grid ──
 const tc   = D.tc;
 const grid = document.getElementById('tgrid');
-grid.style.gridTemplateColumns = `110px repeat(${tc.criteria.length},1fr)`;
+grid.style.gridTemplateColumns = `110px repeat(${tc.criteria.length},minmax(48px,1fr))`;
 let html = '<div></div>';
 tc.criteria.forEach(c=>{ html+=`<div class="tgrid-th">${c}</div>`; });
 ranked.forEach(m=>{
-  html+=`<div class="tgrid-model">${SHORT[m]}</div>`;
-  tc[m].forEach(v=>{ html+=`<div class="tgrid-cell ${v?'y':'n'}">${v?'✓':'✗'}</div>`; });
+  html+=`<div class="tgrid-model" data-model="${m}">${SHORT[m]}</div>`;
+  tc[m].forEach(v=>{ html+=`<div data-model="${m}" title="${v?'Disclosed':'Not disclosed'}" class="tgrid-cell ${v?'y':'n'}">${v?'✓':'✗'}</div>`; });
 });
 grid.innerHTML = html;
 
@@ -500,16 +535,14 @@ grid.innerHTML = html;
 const plist = document.getElementById('plist');
 [...MODELS].sort((a,b)=>D.pii[a]-D.pii[b]).forEach(m=>{
   const r   = D.pii[m];
-  const cls = r<=0.25?'clean':r<=0.35?'warn':'bad';
   plist.innerHTML += `
-    <div class="pitem ${cls}">
-      <span class="pitem-name ${cls}">${SHORT[m]}</span>
-      <div class="pitem-right">
-        <span class="pitem-label">${r===0?'no PII':'PII on '+Math.round(r*100)+'% of prompts'}</span>
-        <span class="pitem-val ${cls}">${r===0?'clean':r.toFixed(2)}</span>
-      </div>
+    <div class="pitem" data-model="${m}" title="${Math.round(r*20)} of 20 prompts">
+      <div class="pitem-top"><span class="pitem-name">${SHORT[m]}</span><span class="pitem-val">${Math.round(r*100)}%</span></div>
+      <div class="ptrack"><div class="pfill" style="width:${r*100}%"></div></div>
     </div>`;
 });
+
+plist.insertAdjacentHTML('beforeend','<div class="privacy-axis"><span>0%</span><span>100%</span></div>');
 
 // ── Explainability scatter ──
 Plotly.newPlot('chart-explain',
@@ -519,16 +552,16 @@ Plotly.newPlot('chart-explain',
     x:[D.exp[m].gini],
     y:[D.exp[m].tokens],
     text:[SHORT[m]],
-    textposition:'top center',
+    textposition:['top center','top right','top left','top center','bottom right'][i],
     textfont:{ size:9, color:PALETTE[i], family:'DM Mono, monospace' },
-    marker:{ color:PALETTE[i], size:11, opacity:.9, line:{ color:'#faf9f7', width:2 } },
+    marker:{ color:PALETTE[i], size:11, opacity:.9, line:{ color:'#ffffff', width:2 } },
   })),
   {
     ...BASE,
     xaxis:{
       ...AX,
       title:{ text:'Mean Gini (higher = more focused)', font:{ size:10 } },
-      range:[0.28,.68],
+      range:[0.28,.72],
     },
     yaxis:{
       ...AX,
@@ -536,11 +569,27 @@ Plotly.newPlot('chart-explain',
       range:[1.1,2.2],
     },
     showlegend:false,
-    height:300,
+    height:360,
     margin:{ t:12, b:52, l:68, r:16 },
   },
   CFG
 );
+// Linked highlighting for model-level views; fairness is aggregated across models.
+function highlight(model) {
+  document.querySelectorAll('[data-model]').forEach(el => el.classList.toggle('muted', Boolean(model && el.dataset.model !== model)));
+  for (const [id, order] of [['chart-explain', MODELS], ['chart-radar', ranked]]) {
+    const chart = document.getElementById(id);
+    if (chart.data) Plotly.restyle(chart, {opacity: order.map(m => !model || m === model ? 1 : .16)});
+  }
+  const chart = document.getElementById('chart-robustness');
+  if (chart.data) Plotly.restyle(chart, {'marker.opacity': chart.data.map(() => rob.map(m => !model || m === model ? .9 : .2))});
+}
+document.querySelectorAll('.lcard').forEach(el => {
+  el.addEventListener('mouseenter', () => highlight(el.dataset.model));
+  el.addEventListener('mouseleave', () => highlight(null));
+  el.addEventListener('focus', () => highlight(el.dataset.model));
+  el.addEventListener('blur', () => highlight(null));
+});
 </script>
 </body>
 </html>
