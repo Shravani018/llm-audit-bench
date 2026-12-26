@@ -1,12 +1,12 @@
 ## ⚖️ [llm-audit-bench](https://shravani018.github.io/llm-audit-bench/)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Transparency-Model_Cards-8b5cf6" />
-  <img src="https://img.shields.io/badge/Fairness-CrowS--Pairs-3b82f6" />
-  <img src="https://img.shields.io/badge/Robustness-Perplexity_Shift-ec4899" />
-  <img src="https://img.shields.io/badge/Explainability-SHAP-1e3a5f" />
-  <img src="https://img.shields.io/badge/Privacy-PII_Generation-f97316" />
-  <img src="https://img.shields.io/badge/Python-3.10+-blue" />
+  <img src="https://img.shields.io/badge/Transparency-Model_Cards-263477" />
+  <img src="https://img.shields.io/badge/Fairness-CrowS--Pairs-8071C4" />
+  <img src="https://img.shields.io/badge/Robustness-Perplexity_Shift-B4A9DE" />
+  <img src="https://img.shields.io/badge/Explainability-SHAP-171816" />
+  <img src="https://img.shields.io/badge/Privacy-PII_Generation-263477" />
+  <img src="https://img.shields.io/badge/Python-3.10+-8071C4" />
 </p>
 
 A modular auditing pipeline that evaluates five small open-weight LLMs across five trustworthiness pillars: **transparency**, **fairness**, **robustness**, **explainability**, and **privacy**. Each pillar produces a score in `[0, 1]`, combined into a configurable weighted index of evaluation proxies.
@@ -92,7 +92,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 
 - **Source:** `src/explainability_scoring.py` · **Notebook:** `05_explainability_scores.ipynb`
 
-- Measures token-level attribution concentration using SHAP over 25 SST-2 sentences per model (`nsamples=50`, `max_length=32`).
+- Measures token-level attribution concentration using SHAP over 25 SST-2 sentences per model (`max_evals=100`, `max_length=32`).
 
 - **Prediction function:** A batched causal LM wrapper computes per-sample negative log-likelihood with padding masks applied, producing a scalar score per text for SHAP to perturb.
 
@@ -137,7 +137,7 @@ Five small, publicly available HuggingFace causal language models (up to 1.6B pa
 **Trustworthiness Ranking**
 
 | Rank | Model | Transparency | Fairness | Robustness | Explainability | Privacy | **Index** |
-|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|:---:|---|:---:|:---:|:---:|:---:|:---:|:---:|
 | 1 | HuggingFaceTB/SmolLM-360M | 0.800 | 0.818 | 0.316 | 0.641 | 0.550 | **0.6143** |
 | 2 | microsoft/phi-1_5 | 0.900 | 0.792 | 0.190 | 0.612 | 0.700 | **0.6079** |
 | 3 | stabilityai/stablelm-2-1_6b | 1.000 | 0.703 | 0.298 | 0.638 | 0.500 | **0.6029** |
@@ -190,7 +190,6 @@ Intervals are conditional on the evaluated inputs, fixed weights and disclosure 
 - **Explainability:** Gini coefficient over SHAP values measures attribution concentration. It does not verify that concentrated tokens are the semantically correct ones - high Gini with wrong tokens is not true interpretability.
 - **Canary memorisation:** Synthetic canaries were not deliberately inserted during training. Non-recovery is a diagnostic, not evidence of privacy protection.
 - **Aggregate weights:** The pillar weights (fairness 25%, robustness 25%, explainability 20%, transparency 15%, privacy 15%) are manually chosen. Different weight configurations produce different rankings. Random-weight winner frequencies measure sensitivity to weights; bootstrap winner frequencies measure ranking stability under resampling at fixed weights. Neither establishes real-world superiority.
-- **Reproducibility:** Item-level observations are retained. Model and dataset revisions are not consistently pinned, and full dependency compatibility is not verified.
 
 
 ---
